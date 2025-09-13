@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Almajiri - The Home of Thiefs</title>
+    <link rel="stylesheet" href="/output.css">
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <!-- Mobile Sidebar -->
+    <div id="mobileMenu"
+        class="fixed inset-y-0 left-0 w-3/5 bg-white shadow-xl transform -translate-x-full transition-transform duration-300 z-50 pt-10">
+        <nav class="flex flex-col mt-20 space-y-4 px-6">
+            <a href="../public/index.html" class="text-lg font-medium">Home</a>
+            <a href="../public/shop.html" class="text-lg font-medium">Shop</a>
+            <a href="../public/blog.html" class="text-lg font-medium">Blog</a>
+            <a href="../public/about.html" class="text-lg font-medium">About</a>
+            <a href="../public/careers.html" class="text-lg font-medium">Careers</a>
+            <a href="../public/faqs.html" class="text-lg font-medium">FAQs</a>
+            <a href="../public/contact.html" class="text-lg font-medium">Contact</a>
+        </nav>
+    </div>
+    <div id="overlay"
+        class="fixed inset-0 bg-black bg-opacity-30 backdrop-blur opacity-0 pointer-events-none transition-opacity duration-300 z-40">
+    </div>
+
+    <!-- Header -->
+    <header class="fixed top-0 w-full z-50">
+        <!-- Promo Bar -->
+        <div class="bg-black text-white text-center py-2 text-sm">
+            Get 15% off on your first order
+        </div>
+        <!-- Nav -->
+        <div class="bg-gray-200 bg-opacity-100 backdrop-blur px-6 py-2 flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+
+                <!-- Logo -->
+                <a href="../public/index.html" class="text-2xl font-bold text-gray-900">LUXERA</a>
+            </div>
+            <!-- Mobile menu button -->
+            <button id="menuBtn" class="md:hidden text-gray-800 focus:outline-none">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                    <g id="SVGRepo_iconCarrier">
+                        <path d="M4 6H20M4 12H20M4 18H20" stroke="#000000" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round"></path>
+                    </g>
+                </svg>
+            </button>
+            <!-- Desktop menu -->
+            <nav class="hidden md:flex space-x-8">
+                <a href="../public/index.html" class="text-gray-800 hover:text-gray-600">Home</a>
+                <a href="../public/shop.html" class="text-gray-800 hover:text-gray-600">Shop</a>
+                <a href="../public/blog.html" class="text-gray-800 hover:text-gray-600">Blog</a>
+                <a href="../public/about.html" class="text-gray-800 hover:text-gray-600">About</a>
+                <a href="../public/careers.html" class="text-gray-800 hover:text-gray-600">Careers</a>
+                <a href="../public/faqs.html" class="text-gray-800 hover:text-gray-600">FAQs</a>
+                <a href="../public/contact.html" class="text-gray-800 hover:text-gray-600">Contact</a>
+            </nav>
+
+            <!-- User and Cart Icon -->
+            <div class="md:flex hidden md:block items-center space-x-4">
+                <a href="#" class="hover:border-2 text-2xl font-bold text-gray-900"><svg class="h-6 w-6"
+                        xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                        stroke="currentColor" class="size-6">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                    </svg>
+
+                </a>
+                <!-- Cart Icon -->
+                <a href="#" class="relative text-2xl font-bold text-gray-900">
+                    <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        stroke-width="1.5" stroke="currentColor" class="size-6">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
+                    </svg>
+                    <span class="absolute top-0 right-0 block h-2 w-2 bg-red-600 rounded-full 
+           transform translate-x-1/2 -translate-y-1/2"></span>
+
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Product details -->
+    <main class="max-w-6xl mx-auto p-6 lg:p-10 mt-16">
+        <!-- Breadcrumb / Header -->
+        <nav class="text-sm text-gray-500 mb-6" aria-label="Breadcrumb">
+            <ol class="flex items-center gap-2">
+                <li><a href="#" class="hover:underline">Back to products</a></li>
+                <li>•</li>
+                <li class="text-gray-700">Plums</li>
+            </ol>
+        </nav>
+
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+            <!-- LEFT: Images -->
+            <div class="space-y-4">
+                <div class="rounded-xl overflow-hidden bg-white p-4 shadow-sm">
+                    <div class="overflow-hidden">
+                        <span
+                            class="absolute left-4 top-4 inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-red-500 text-white shadow font-[figtree]">22.5%
+                            OFF</span>
+                        <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?q=80&w=464&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                            alt="Plums"
+                            class="w-full h-96 object-cover rounded-lg transform transition-transform duration-300 group-hover:scale-105" />
+                    </div>
+                    <div class="mt-4 flex gap-3 items-center">
+                        <div class="w-16 h-16 rounded-md border p-1 flex items-center justify-center bg-white">
+                            <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?q=80&w=464&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                                alt="thumb" class="w-full h-full object-cover rounded-sm" />
+                        </div>
+                        <div class="w-16 h-16 rounded-md border p-1 flex items-center justify-center bg-white">
+                            <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?q=80&w=464&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                                alt="thumb" class="w-full h-full object-cover rounded-sm" />
+                        </div>
+                        <!-- <div class="text-sm text-gray-500">High-resolution images • 4 views</div> -->
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl px-4 py-2 shadow-sm">
+                    <h3 class="text-sm font-semibold text-gray-700 mb-2">Description</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">Fresh, juicy plums sourced from local orchards.
+                        Packed and shipped within hours to preserve taste and quality. Ideal for snacking and desserts.
+                    </p>
+                </div>
+            </div>
+
+            <!-- RIGHT: Product Info -->
+            <aside class="sticky top-6">
+                <div class="bg-white rounded-xl shadow p-6 lg:p-8">
+                    <h1 class="text-2xl lg:text-3xl font-extrabold leading-tight font-[figtree]">Nike Low Athletic Shoe
+                        <span class="text-base font-medium text-gray-500">• 239g</span>
+                    </h1>
+
+                    <div class="mt-4 flex items-end gap-4">
+                        <div>
+                            <div class="text-xl lg:text-2xl font-extrabold price-shadow">#93,000.00</div>
+                            <div class="text-sm text-gray-400 line-through">#120,000.00</div>
+                            <div class="text-sm text-green-600 font-medium mt-1">You save #27,000.00</div>
+                            <div class="text-xs text-gray-400 mt-1">Inclusive of all taxes</div>
+                            <div class="flex space-x-2">
+                                <button
+                                    class="px-2 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 transition">
+                                    M
+                                </button>
+                                <button
+                                    class="px-2 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 transition">
+                                    L
+                                </button>
+                                <button
+                                    class="px-2 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 transition">
+                                    XL
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="ml-auto text-right">
+                            <button aria-label="Add to wishlist" class="p-2 rounded-md border hover:bg-gray-50">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-pink-500"
+                                    viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                    <path
+                                        d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 18.656 3.172 11.83a4 4 0 010-5.656z" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Delivery & Stock -->
+                    <div class="mt-5 border rounded-lg p-4 bg-gray-50 flex items-center gap-4">
+                        <div class="flex-1 text-sm">
+                            <div class="font-medium font-[figtree]">Delivery is processed instantly</div>
+                            <div class="text-xs text-gray-500 font-[figtree]">Shipment of 1 item</div>
+                        </div>
+                        <div class="text-sm font-medium text-green-600">In Stock</div>
+                    </div>
+
+                    <!-- Quantity & Add -->
+                    <div class="mt-5">
+                        <label for="qty" class="block text-sm font-medium text-gray-700 mb-2">Quantity <span
+                                class="text-xs text-gray-400 font-[figtree]">(82 available)</span></label>
+                        <div class="flex items-center gap-3">
+                            <div class="flex items-center rounded-lg border overflow-hidden">
+                                <button id="dec" class="px-4 py-2 text-lg bg-white hover:bg-gray-100">-</button>
+                                <input id="qty" type="number" value="1" min="1" max="10"
+                                    class="w-16 text-center outline-none p-2" aria-label="Quantity" />
+                                <button id="inc" class="px-4 py-2 text-lg bg-white hover:bg-gray-100">+</button>
+                            </div>
+
+                            <button id="addToCart"
+                                class="ml-auto flex-1 lg:flex-none bg-red-600 hover:bg-red-800 text-white font-semibold rounded-lg px-6 py-3 shadow font-[figtree]">
+                                Add to Cart</button>
+                        </div>
+                        <p class="text-xs text-gray-400 mt-2">Max order limit: <strong class="text-gray-700">10 per
+                                customer</strong></p>
+                    </div>
+
+                    <hr class="my-6" />
+
+                    <dl class="grid grid-cols-2 gap-x-6 gap-y-2 text-sm text-gray-600">
+                        <div>
+                            <dt class="text-base text-gray-900 font-[figtree] font-semibold">Origin</dt>
+                            <dd class="mt-1 font-[figtree]">United States</dd>
+                        </div>
+                        <div>
+                            <dt class="text-base text-gray-900 font-[figtree] font-semibold">Storage</dt>
+                            <dd class="mt-1 font-[figtree]">Store in dry place</dd>
+                        </div>
+                        <div>
+                            <dt class="text-base text-gray-900 font-[figtree] font-semibold">Shipment</dt>
+                            <dd class="mt-1 font-[figtree]">Total item ordered</dd>
+                        </div>
+                        <div>
+                            <dt class="text-base text-gray-900 font-[figtree] font-semibold">Tags</dt>
+                            <dd class="mt-1 font-[figtree]">
+                                <span
+                                    class="inline-block px-3 py-1 rounded-full text-xs bg-green-50 text-green-700">Shoes</span>
+                            </dd>
+                        </div>
+                    </dl>
+
+                </div>
+
+                <!-- Collapsible Details Card -->
+                <div class="mt-6 bg-white rounded-xl p-4 shadow-sm">
+                    <button aria-expanded="false" class="w-full flex items-center justify-between py-2 px-1"
+                        id="toggleDetails">
+                        <span class="font-semibold font-[figtree] text-base">Nutrition & Details</span>
+                        <svg id="chev" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500"
+                            viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd"
+                                d="M5.23 7.21a.75.75 0 011.06-.02L10 10.88l3.71-3.69a.75.75 0 111.06 1.06l-4.24 4.22a.75.75 0 01-1.06 0L5.25 8.25a.75.75 0 01-.02-1.06z"
+                                clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                    <div id="detailsPanel" class="mt-3 hidden text-sm text-gray-600">
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li>Calories: 46 kcal per 100g</li>
+                            <li>Rich in vitamins A & C</li>
+                            <li>Keep refrigerated for longer shelf life</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Guranteed Checkout -->
+                <h1 class="px-4 font-[figtree] text-base font-semibold pt-2">Guranteed Safe Checkout</h1>
+                <div class="flex space-x-4 justify-start md:justify-start mt-2 pt-3 px-4">
+                    <a href="#">
+                        <svg class="h-8 w-8" viewBox="0 -9 58 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                            <g id="SVGRepo_iconCarrier">
+                                <rect x="0.5" y="0.5" width="57" height="39" rx="3.5" fill="white" stroke="#F3F3F3">
+                                </rect>
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M26.4388 20.2562L26.6913 18.6477L26.1288 18.6346H23.4429L25.3095 6.76505C25.3153 6.72911 25.3341 6.69575 25.3616 6.67201C25.3892 6.64827 25.4243 6.63525 25.4611 6.63525H29.9901C31.4937 6.63525 32.5313 6.94897 33.073 7.56826C33.327 7.85879 33.4887 8.16246 33.567 8.49653C33.6491 8.84713 33.6505 9.26596 33.5704 9.77689L33.5646 9.81405V10.1415L33.8186 10.2858C34.0324 10.3996 34.2024 10.5298 34.3328 10.6788C34.55 10.9273 34.6905 11.2431 34.7499 11.6173C34.8113 12.0022 34.791 12.4604 34.6905 12.979C34.5746 13.5755 34.3873 14.0951 34.1343 14.5202C33.9016 14.9119 33.6052 15.2369 33.2531 15.4886C32.9171 15.7279 32.5178 15.9095 32.0664 16.0257C31.6288 16.1399 31.1301 16.1975 30.583 16.1975H30.2305C29.9786 16.1975 29.7338 16.2886 29.5416 16.4517C29.3489 16.6183 29.2215 16.8459 29.1824 17.0947L29.1558 17.2396L28.7096 20.0747L28.6894 20.1787C28.684 20.2117 28.6748 20.2281 28.6613 20.2392C28.6493 20.2494 28.632 20.2562 28.615 20.2562H26.4388"
+                                    fill="#28356A"></path>
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M34.0589 9.85181C34.0455 9.93848 34.03 10.027 34.0126 10.1181C33.4154 13.1934 31.372 14.2558 28.7623 14.2558H27.4335C27.1143 14.2558 26.8453 14.4881 26.7957 14.8038L25.9227 20.3573C25.8904 20.5647 26.0497 20.7514 26.2582 20.7514H28.615C28.894 20.7514 29.1311 20.5481 29.1751 20.2721L29.1982 20.1521L29.6419 17.3281L29.6705 17.1732C29.7139 16.8962 29.9515 16.6928 30.2305 16.6928H30.583C32.8663 16.6928 34.6538 15.7632 35.1763 13.0728C35.3944 11.9489 35.2815 11.0105 34.704 10.3505C34.5293 10.1516 34.3125 9.98635 34.0589 9.85181"
+                                    fill="#298FC2"></path>
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M33.4342 9.60206C33.3429 9.57534 33.2488 9.5512 33.1522 9.52936C33.0551 9.50807 32.9557 9.48922 32.8533 9.47267C32.4951 9.41462 32.1025 9.38708 31.682 9.38708H28.1322C28.0447 9.38708 27.9617 9.40689 27.8874 9.44269C27.7236 9.52163 27.602 9.67707 27.5726 9.86736L26.8174 14.6641L26.7957 14.8039C26.8454 14.4882 27.1144 14.2558 27.4335 14.2558H28.7623C31.372 14.2558 33.4154 13.1929 34.0127 10.1181C34.0305 10.0271 34.0455 9.93856 34.0589 9.85189C33.9078 9.77146 33.7442 9.7027 33.568 9.64411C33.5244 9.62959 33.4795 9.61562 33.4342 9.60206"
+                                    fill="#22284F"></path>
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M27.5726 9.86737C27.6021 9.67708 27.7236 9.52165 27.8874 9.44325C27.9622 9.40731 28.0447 9.38751 28.1322 9.38751H31.682C32.1025 9.38751 32.4951 9.41518 32.8534 9.47323C32.9557 9.48964 33.0551 9.50863 33.1522 9.52992C33.2488 9.55162 33.3429 9.5759 33.4342 9.60248C33.4795 9.61605 33.5244 9.63015 33.5684 9.64412C33.7446 9.70272 33.9084 9.77202 34.0595 9.85191C34.2372 8.71545 34.058 7.94168 33.4453 7.241C32.7698 6.46953 31.5507 6.1394 29.9906 6.1394H25.4615C25.1429 6.1394 24.8711 6.37174 24.8218 6.68803L22.9354 18.6796C22.8982 18.9168 23.0807 19.1309 23.3193 19.1309H26.1153L27.5726 9.86737"
+                                    fill="#28356A"></path>
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M13.0946 23.5209H9.79248C9.56648 23.5209 9.3743 23.6855 9.339 23.9093L8.00345 32.4009C7.97695 32.5686 8.10638 32.7195 8.27584 32.7195H9.85225C10.0782 32.7195 10.2704 32.555 10.3057 32.3308L10.6659 30.0404C10.7006 29.8162 10.8932 29.6516 11.1188 29.6516H12.1641C14.3393 29.6516 15.5946 28.5959 15.9226 26.5042C16.0703 25.589 15.9288 24.87 15.5014 24.3664C15.0321 23.8134 14.1997 23.5209 13.0946 23.5209ZM13.4755 26.6224C13.2949 27.8106 12.3896 27.8106 11.5143 27.8106H11.0159L11.3655 25.5914C11.3863 25.4573 11.5021 25.3585 11.6374 25.3585H11.8658C12.4621 25.3585 13.0246 25.3585 13.3152 25.6994C13.4886 25.9027 13.5416 26.2049 13.4755 26.6224Z"
+                                    fill="#28356A"></path>
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M23.0496 26.5199H21.4683C21.3336 26.5199 21.2171 26.6187 21.1964 26.7528L21.1264 27.1963L21.0159 27.0356C20.6736 26.5373 19.9101 26.3707 19.1483 26.3707C17.4008 26.3707 15.9084 27.698 15.6177 29.5598C15.4666 30.4885 15.6814 31.3766 16.2068 31.9959C16.6887 32.5653 17.3782 32.8026 18.1985 32.8026C19.6065 32.8026 20.3871 31.8947 20.3871 31.8947L20.3167 32.3354C20.2902 32.5038 20.4196 32.6549 20.5881 32.6549H22.0124C22.2389 32.6549 22.4301 32.4903 22.4659 32.2661L23.3205 26.8385C23.3475 26.6714 23.2185 26.5199 23.0496 26.5199ZM20.8453 29.6064C20.6928 30.5122 19.9759 31.1204 19.0613 31.1204C18.6022 31.1204 18.2353 30.9727 17.9995 30.6929C17.7658 30.415 17.6771 30.0194 17.7513 29.5787C17.8939 28.6805 18.6229 28.0524 19.5235 28.0524C19.9725 28.0524 20.3375 28.2022 20.578 28.4843C20.8188 28.7695 20.9145 29.1676 20.8453 29.6064Z"
+                                    fill="#28356A"></path>
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M31.3495 26.6556H29.7604C29.6088 26.6556 29.4664 26.7312 29.3805 26.8576L27.1888 30.095L26.2598 26.9839C26.2014 26.7892 26.0223 26.6556 25.8195 26.6556H24.2581C24.0682 26.6556 23.9365 26.8416 23.9968 27.0208L25.7471 32.1718L24.1016 34.5014C23.9722 34.6849 24.1025 34.9372 24.3261 34.9372H25.9132C26.0639 34.9372 26.2048 34.8635 26.2903 34.7397L31.5754 27.089C31.702 26.906 31.572 26.6556 31.3495 26.6556"
+                                    fill="#28356A"></path>
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M36.6469 23.5209H33.3444C33.1189 23.5209 32.9267 23.6855 32.8914 23.9093L31.5559 32.4009C31.5294 32.5686 31.6588 32.7195 31.8273 32.7195H33.5221C33.6794 32.7195 33.8141 32.6044 33.8387 32.4475L34.2178 30.0404C34.2525 29.8162 34.4453 29.6516 34.6707 29.6516H35.7156C37.8912 29.6516 39.1461 28.5959 39.4745 26.5042C39.6227 25.589 39.4803 24.87 39.0529 24.3664C38.584 23.8134 37.7521 23.5209 36.6469 23.5209ZM37.0279 26.6224C36.8478 27.8106 35.9424 27.8106 35.0666 27.8106H34.5689L34.9189 25.5914C34.9396 25.4573 35.0545 25.3585 35.1902 25.3585H35.4186C36.0144 25.3585 36.5774 25.3585 36.868 25.6994C37.0414 25.9027 37.094 26.2049 37.0279 26.6224Z"
+                                    fill="#298FC2"></path>
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M46.5999 26.5199H45.0195C44.8839 26.5199 44.7685 26.6187 44.7482 26.7528L44.6782 27.1963L44.5671 27.0356C44.2248 26.5373 43.4619 26.3707 42.6999 26.3707C40.9526 26.3707 39.4607 27.698 39.1701 29.5598C39.0194 30.4885 39.2332 31.3766 39.7585 31.9959C40.2415 32.5653 40.9299 32.8026 41.7503 32.8026C43.1582 32.8026 43.9389 31.8947 43.9389 31.8947L43.8685 32.3354C43.842 32.5038 43.9713 32.6549 44.1408 32.6549H45.5647C45.7902 32.6549 45.9823 32.4903 46.0176 32.2661L46.8727 26.8385C46.8988 26.6714 46.7693 26.5199 46.5999 26.5199ZM44.3958 29.6064C44.2442 30.5122 43.5262 31.1204 42.6116 31.1204C42.1534 31.1204 41.7856 30.9727 41.5498 30.6929C41.3163 30.415 41.2283 30.0194 41.3016 29.5787C41.4451 28.6805 42.1732 28.0524 43.0738 28.0524C43.5228 28.0524 43.8878 28.2022 44.1283 28.4843C44.3701 28.7695 44.4657 29.1676 44.3958 29.6064Z"
+                                    fill="#298FC2"></path>
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M48.3324 23.7543L46.9771 32.4013C46.9506 32.569 47.0799 32.7199 47.2484 32.7199H48.611C48.8375 32.7199 49.0296 32.5554 49.0643 32.3312L50.4008 23.84C50.4275 23.6724 50.298 23.5209 50.1295 23.5209H48.6038C48.4691 23.5213 48.3532 23.6202 48.3324 23.7543"
+                                    fill="#298FC2"></path>
+                            </g>
+                        </svg>
+                    </a>
+                    <a href="#">
+                        <svg class="h-8 w-8" xmlns:dc="http://purl.org/dc/elements/1.1/"
+                            xmlns:cc="http://creativecommons.org/ns#"
+                            xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+                            xmlns:svg="http://www.w3.org/2000/svg" xmlns="http://www.w3.org/2000/svg"
+                            xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+                            xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 750 471"
+                            version="1.1" id="svg14" sodipodi:docname="visa.svg"
+                            inkscape:version="0.92.2 5c3e80d, 2017-08-06" fill="#000000">
+                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                            <g id="SVGRepo_iconCarrier">
+                                <metadata id="metadata18">
+                                    <rdf:rdf>
+                                        <cc:work rdf:about="">
+                                            <dc:format>image/svg+xml</dc:format>
+                                            <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+                                        </cc:work>
+                                    </rdf:rdf>
+                                </metadata>
+                                <sodipodi:namedview pagecolor="#ffffff" bordercolor="#666666" borderopacity="1"
+                                    objecttolerance="10" gridtolerance="10" guidetolerance="10" inkscape:pageopacity="0"
+                                    inkscape:pageshadow="2" inkscape:window-width="1515" inkscape:window-height="928"
+                                    id="namedview16" showgrid="false" inkscape:zoom="0.384" inkscape:cx="83.333333"
+                                    inkscape:cy="235.5" inkscape:window-x="2301" inkscape:window-y="293"
+                                    inkscape:window-maximized="0" inkscape:current-layer="Page-1"></sodipodi:namedview>
+                                <desc id="desc2">Created with Sketch.</desc>
+                                <defs id="defs4"></defs>
+                                <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                    <g id="visa" fill-rule="nonzero">
+                                        <rect id="Rectangle-1" fill="#0E4595" x="0" y="0" width="750" height="471"
+                                            rx="40"></rect>
+                                        <polygon id="Shape" fill="#FFFFFF"
+                                            points="278.1975 334.2275 311.5585 138.4655 364.9175 138.4655 331.5335 334.2275">
+                                        </polygon>
+                                        <path
+                                            d="M524.3075,142.6875 C513.7355,138.7215 497.1715,134.4655 476.4845,134.4655 C423.7605,134.4655 386.6205,161.0165 386.3045,199.0695 C386.0075,227.1985 412.8185,242.8905 433.0585,252.2545 C453.8275,261.8495 460.8105,267.9695 460.7115,276.5375 C460.5795,289.6595 444.1255,295.6545 428.7885,295.6545 C407.4315,295.6545 396.0855,292.6875 378.5625,285.3785 L371.6865,282.2665 L364.1975,326.0905 C376.6605,331.5545 399.7065,336.2895 423.6355,336.5345 C479.7245,336.5345 516.1365,310.2875 516.5505,269.6525 C516.7515,247.3835 502.5355,230.4355 471.7515,216.4645 C453.1005,207.4085 441.6785,201.3655 441.7995,192.1955 C441.7995,184.0585 451.4675,175.3575 472.3565,175.3575 C489.8055,175.0865 502.4445,178.8915 512.2925,182.8575 L517.0745,185.1165 L524.3075,142.6875"
+                                            id="path13" fill="#FFFFFF"></path>
+                                        <path
+                                            d="M661.6145,138.4655 L620.3835,138.4655 C607.6105,138.4655 598.0525,141.9515 592.4425,154.6995 L513.1975,334.1025 L569.2285,334.1025 C569.2285,334.1025 578.3905,309.9805 580.4625,304.6845 C586.5855,304.6845 641.0165,304.7685 648.7985,304.7685 C650.3945,311.6215 655.2905,334.1025 655.2905,334.1025 L704.8025,334.1025 L661.6145,138.4655 Z M596.1975,264.8725 C600.6105,253.5935 617.4565,210.1495 617.4565,210.1495 C617.1415,210.6705 621.8365,198.8155 624.5315,191.4655 L628.1385,208.3435 C628.1385,208.3435 638.3555,255.0725 640.4905,264.8715 L596.1975,264.8715 L596.1975,264.8725 Z"
+                                            id="Path" fill="#FFFFFF"></path>
+                                        <path
+                                            d="M 45.878906 138.46484 L 45.197266 142.53906 C 66.288263 147.64458 85.126465 155.03257 101.61914 164.22461 L 148.96484 333.91602 L 205.41992 333.84961 L 289.42383 138.46484 L 232.90234 138.46484 L 180.66211 271.96094 L 175.0957 244.83203 C 174.83824 244.00408 174.55942 243.17304 174.27344 242.3418 L 156.10742 154.99219 C 152.87742 142.59619 143.50892 138.89684 131.91992 138.46484 L 45.878906 138.46484 z "
+                                            id="path16" style="fill:#ffffff;fill-opacity:1"></path>
+                                    </g>
+                                </g>
+                            </g>
+                        </svg>
+                    </a>
+                    <a href="#">
+                        <svg class="h-8 w-8" viewBox="0 -139.5 750 750" version="1.1" xmlns="http://www.w3.org/2000/svg"
+                            xmlns:xlink="http://www.w3.org/1999/xlink" fill="#000000">
+                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                            <g id="SVGRepo_iconCarrier">
+                                <desc>Created with Sketch.</desc>
+                                <defs> </defs>
+                                <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                    <g id="verve" fill-rule="nonzero">
+                                        <rect id="Rectangle-path" fill="#00425F" x="0" y="0" width="750" height="471"
+                                            rx="40"> </rect>
+                                        <circle id="Oval" fill="#EE312A" cx="156.26347" cy="215.5" r="115.26347">
+                                        </circle>
+                                        <path
+                                            d="M156.26347,264.87251 C130.48369,206.43174 111.57857,151.84021 111.57857,151.84021 L72.05384,151.84021 C72.05384,151.84021 96.11071,221.91184 140.79561,309.54065 L171.73134,309.54065 C216.41624,221.91184 240.47311,151.84021 240.47311,151.84021 L200.94837,151.84021 C200.94837,151.84021 182.04325,206.43174 156.26347,264.87251 Z"
+                                            id="Shape" fill="#FFFFFF"> </path>
+                                        <path
+                                            d="M708.04515,257.60566 L630.71641,257.60566 C630.71641,257.60566 632.43441,283.3869 666.80307,283.3869 C683.98685,283.3869 701.17192,278.22677 701.17192,278.22677 L704.60925,305.72097 C704.60925,305.72097 687.42418,312.59491 663.36588,312.59491 C628.99845,312.59491 598.06688,295.41041 598.06688,247.29525 C598.06688,209.48978 622.12375,185.4322 656.4926,185.4322 C708.04515,185.4322 711.48248,236.98469 708.04515,257.60566 Z M654.77471,209.48978 C632.43436,209.48978 630.71641,233.54736 630.71641,233.54736 L678.83158,233.54736 C678.83158,233.54736 677.11363,209.48978 654.77471,209.48978 Z"
+                                            id="Shape" fill="#FFFFFF"> </path>
+                                        <path
+                                            d="M442.3337,216.74823 L447.48884,189.25332 C447.48884,189.25332 407.67636,177.17202 375.31538,199.56388 L375.31538,309.54067 L409.68552,309.54067 L409.68281,220.18485 C423.42925,209.87443 442.3337,216.74823 442.3337,216.74823 Z"
+                                            id="Shape" fill="#FFFFFF"> </path>
+                                        <path
+                                            d="M348.41613,257.60566 L271.08739,257.60566 C271.08739,257.60566 272.80539,283.3869 307.17405,283.3869 C324.35783,283.3869 341.54148,278.22677 341.54148,278.22677 L344.97881,305.72097 C344.97881,305.72097 327.79517,312.59491 303.73687,312.59491 C269.36802,312.59491 238.43649,295.41041 238.43649,247.29525 C238.43649,209.48978 262.49479,185.4322 296.86364,185.4322 C348.41613,185.4322 351.852,236.98469 348.41613,257.60566 Z M295.14426,209.48978 C272.80534,209.48978 271.08739,233.54736 271.08739,233.54736 L319.20256,233.54736 C319.20256,233.54736 317.4846,209.48978 295.14426,209.48978 Z"
+                                            id="Shape" fill="#FFFFFF"> </path>
+                                        <path
+                                            d="M525.80355,268.32373 C515.12048,242.341853 506.501709,215.55843 500.02729,188.22223 L465.66129,188.22677 C465.66129,188.22677 482.845,254.57171 512.05993,309.5462 L539.54717,309.5462 C568.76212,254.57171 585.94581,188.239 585.94581,188.239 L551.57981,188.239 C545.103957,215.569341 536.48521,242.34708 525.80355,268.32373 Z"
+                                            id="Shape" fill="#FFFFFF"> </path>
+                                    </g>
+                                </g>
+                            </g>
+                        </svg>
+                    </a>
+                    <a href="#">
+                        <svg class="h-8 w-8" viewBox="0 -28.5 256 256" version="1.1" xmlns="http://www.w3.org/2000/svg"
+                            xmlns:xlink="http://www.w3.org/1999/xlink" preserveAspectRatio="xMidYMid" fill="#000000">
+                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                            <g id="SVGRepo_iconCarrier">
+                                <g>
+                                    <path
+                                        d="M46.5392504,198.011312 L46.5392504,184.839826 C46.5392504,179.790757 43.4659038,176.497885 38.1973096,176.497885 C35.5630125,176.497885 32.7091906,177.375984 30.7334678,180.229806 C29.1967945,177.815034 27.0015469,176.497885 23.7086756,176.497885 C21.513428,176.497885 19.3181804,177.15646 17.5619824,179.571233 L17.5619824,176.936935 L12.9519625,176.936935 L12.9519625,198.011312 L17.5619824,198.011312 L17.5619824,186.3765 C17.5619824,182.644579 19.5377052,180.888381 22.6110518,180.888381 C25.6843984,180.888381 27.2210717,182.864103 27.2210717,186.3765 L27.2210717,198.011312 L31.8310916,198.011312 L31.8310916,186.3765 C31.8310916,182.644579 34.0263392,180.888381 36.880161,180.888381 C39.9535076,180.888381 41.490181,182.864103 41.490181,186.3765 L41.490181,198.011312 L46.5392504,198.011312 L46.5392504,198.011312 Z M114.81145,176.936935 L107.347608,176.936935 L107.347608,170.570717 L102.737589,170.570717 L102.737589,176.936935 L98.566618,176.936935 L98.566618,181.107905 L102.737589,181.107905 L102.737589,190.766995 C102.737589,195.59654 104.713311,198.450362 109.981906,198.450362 C111.957628,198.450362 114.152876,197.791787 115.689549,196.913688 L114.372401,192.962243 C113.055252,193.840341 111.518579,194.059866 110.420955,194.059866 C108.225708,194.059866 107.347608,192.742718 107.347608,190.54747 L107.347608,181.107905 L114.81145,181.107905 L114.81145,176.936935 L114.81145,176.936935 Z M153.886857,176.497885 C151.25256,176.497885 149.496362,177.815034 148.398738,179.571233 L148.398738,176.936935 L143.788718,176.936935 L143.788718,198.011312 L148.398738,198.011312 L148.398738,186.156975 C148.398738,182.644579 149.935411,180.668856 152.789233,180.668856 C153.667332,180.668856 154.764956,180.888381 155.643055,181.107905 L156.960204,176.71741 C156.082105,176.497885 154.764956,176.497885 153.886857,176.497885 L153.886857,176.497885 L153.886857,176.497885 Z M94.834697,178.693133 C92.6394495,177.15646 89.566103,176.497885 86.2732315,176.497885 C81.0046375,176.497885 77.492241,179.132183 77.492241,183.303153 C77.492241,186.81555 80.1265385,188.791272 84.736558,189.449847 L86.931806,189.669371 C89.346578,190.10842 90.6637265,190.766995 90.6637265,191.864619 C90.6637265,193.401292 88.9075285,194.498916 85.834182,194.498916 C82.7608355,194.498916 80.346063,193.401292 78.8093895,192.303668 L76.614142,195.816065 C79.0289145,197.572262 82.321786,198.450362 85.614657,198.450362 C91.7613505,198.450362 95.2737465,195.59654 95.2737465,191.645094 C95.2737465,187.913173 92.4199245,185.937451 88.0294295,185.278876 L85.834182,185.059351 C83.858459,184.839826 82.321786,184.400777 82.321786,183.083629 C82.321786,181.546955 83.858459,180.668856 86.2732315,180.668856 C88.9075285,180.668856 91.5418255,181.76648 92.858974,182.425054 L94.834697,178.693133 L94.834697,178.693133 Z M217.329512,176.497885 C214.695215,176.497885 212.939017,177.815034 211.841393,179.571233 L211.841393,176.936935 L207.231373,176.936935 L207.231373,198.011312 L211.841393,198.011312 L211.841393,186.156975 C211.841393,182.644579 213.378066,180.668856 216.231888,180.668856 C217.109987,180.668856 218.207611,180.888381 219.08571,181.107905 L220.402859,176.71741 C219.52476,176.497885 218.207611,176.497885 217.329512,176.497885 L217.329512,176.497885 L217.329512,176.497885 Z M158.496877,187.474123 C158.496877,193.840341 162.887372,198.450362 169.69264,198.450362 C172.765986,198.450362 174.961234,197.791787 177.156481,196.035589 L174.961234,192.303668 C173.205036,193.620817 171.448838,194.279391 169.473115,194.279391 C165.741194,194.279391 163.106897,191.645094 163.106897,187.474123 C163.106897,183.522678 165.741194,180.888381 169.473115,180.668856 C171.448838,180.668856 173.205036,181.32743 174.961234,182.644579 L177.156481,178.912658 C174.961234,177.15646 172.765986,176.497885 169.69264,176.497885 C162.887372,176.497885 158.496877,181.107905 158.496877,187.474123 L158.496877,187.474123 L158.496877,187.474123 Z M201.08468,187.474123 L201.08468,176.936935 L196.47466,176.936935 L196.47466,179.571233 C194.937987,177.595509 192.742739,176.497885 189.888917,176.497885 C183.961749,176.497885 179.351729,181.107905 179.351729,187.474123 C179.351729,193.840341 183.961749,198.450362 189.888917,198.450362 C192.962264,198.450362 195.157512,197.352737 196.47466,195.377015 L196.47466,198.011312 L201.08468,198.011312 L201.08468,187.474123 Z M184.181274,187.474123 C184.181274,183.742202 186.596046,180.668856 190.547492,180.668856 C194.279413,180.668856 196.91371,183.522678 196.91371,187.474123 C196.91371,191.206044 194.279413,194.279391 190.547492,194.279391 C186.596046,194.059866 184.181274,191.206044 184.181274,187.474123 L184.181274,187.474123 Z M129.080559,176.497885 C122.933866,176.497885 118.543371,180.888381 118.543371,187.474123 C118.543371,194.059866 122.933866,198.450362 129.300084,198.450362 C132.373431,198.450362 135.446777,197.572262 137.861549,195.59654 L135.666302,192.303668 C133.910104,193.620817 131.714856,194.498916 129.519609,194.498916 C126.665787,194.498916 123.811965,193.181768 123.153391,189.449847 L138.739648,189.449847 L138.739648,187.693648 C138.959173,180.888381 135.007727,176.497885 129.080559,176.497885 L129.080559,176.497885 L129.080559,176.497885 Z M129.080559,180.449331 C131.934381,180.449331 133.910104,182.20553 134.349153,185.498401 L123.372916,185.498401 C123.811965,182.644579 125.787688,180.449331 129.080559,180.449331 L129.080559,180.449331 Z M243.452958,187.474123 L243.452958,168.594995 L238.842938,168.594995 L238.842938,179.571233 C237.306265,177.595509 235.111017,176.497885 232.257196,176.497885 C226.330027,176.497885 221.720007,181.107905 221.720007,187.474123 C221.720007,193.840341 226.330027,198.450362 232.257196,198.450362 C235.330542,198.450362 237.52579,197.352737 238.842938,195.377015 L238.842938,198.011312 L243.452958,198.011312 L243.452958,187.474123 Z M226.549552,187.474123 C226.549552,183.742202 228.964324,180.668856 232.91577,180.668856 C236.647691,180.668856 239.281988,183.522678 239.281988,187.474123 C239.281988,191.206044 236.647691,194.279391 232.91577,194.279391 C228.964324,194.059866 226.549552,191.206044 226.549552,187.474123 L226.549552,187.474123 Z M72.443172,187.474123 L72.443172,176.936935 L67.833152,176.936935 L67.833152,179.571233 C66.2964785,177.595509 64.101231,176.497885 61.247409,176.497885 C55.3202405,176.497885 50.7102205,181.107905 50.7102205,187.474123 C50.7102205,193.840341 55.3202405,198.450362 61.247409,198.450362 C64.3207555,198.450362 66.5160035,197.352737 67.833152,195.377015 L67.833152,198.011312 L72.443172,198.011312 L72.443172,187.474123 Z M55.3202405,187.474123 C55.3202405,183.742202 57.735013,180.668856 61.6864585,180.668856 C65.4183795,180.668856 68.0526765,183.522678 68.0526765,187.474123 C68.0526765,191.206044 65.4183795,194.279391 61.6864585,194.279391 C57.735013,194.059866 55.3202405,191.206044 55.3202405,187.474123 Z"
+                                        fill="#000000"> </path>
+                                    <rect fill="#FF5F00" x="93.2980455" y="16.9034088" width="69.1502985"
+                                        height="124.251009"> </rect>
+                                    <path
+                                        d="M97.688519,79.0288935 C97.688519,53.783546 109.542856,31.3920209 127.763411,16.9033869 C114.3724,6.3661985 97.468994,-1.94737475e-05 79.0289145,-1.94737475e-05 C35.3434877,-1.94737475e-05 1.7258174e-06,35.3434665 1.7258174e-06,79.0288935 C1.7258174e-06,122.71432 35.3434877,158.057806 79.0289145,158.057806 C97.468994,158.057806 114.3724,151.691588 127.763411,141.1544 C109.542856,126.88529 97.688519,104.274241 97.688519,79.0288935 Z"
+                                        fill="#EB001B"> </path>
+                                    <path
+                                        d="M255.746345,79.0288935 C255.746345,122.71432 220.402859,158.057806 176.717432,158.057806 C158.277352,158.057806 141.373945,151.691588 127.982936,141.1544 C146.423015,126.665766 158.057827,104.274241 158.057827,79.0288935 C158.057827,53.783546 146.20349,31.3920209 127.982936,16.9033869 C141.373945,6.3661985 158.277352,-1.94737475e-05 176.717432,-1.94737475e-05 C220.402859,-1.94737475e-05 255.746345,35.5629913 255.746345,79.0288935 Z"
+                                        fill="#F79E1B"> </path>
+                                </g>
+                            </g>
+                        </svg>
+                    </a>
+                    <a href="#">
+                        <svg class="h-8 w-8" viewBox="0 -9 58 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                            <g id="SVGRepo_iconCarrier">
+                                <rect x="0.5" y="0.5" width="57" height="39" rx="3.5" fill="white" stroke="#F3F3F3">
+                                </rect>
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M19.0689 20.3224C19.0689 22.7645 20.9865 24.658 23.4543 24.658C24.1518 24.658 24.7494 24.5209 25.4861 24.1739V22.2663C24.8384 22.9147 24.2644 23.1763 23.5297 23.1763C21.8975 23.1763 20.739 21.9928 20.739 20.3102C20.739 18.7152 21.9341 17.4569 23.4543 17.4569C24.2272 17.4569 24.8124 17.7327 25.4861 18.3916V16.485C24.7748 16.1242 24.19 15.9746 23.4925 15.9746C21.0372 15.9746 19.0689 17.9066 19.0689 20.3224ZM14.91 18.3046C14.91 18.7536 15.1954 18.9908 16.168 19.3507C18.0114 20.0251 18.5577 20.6224 18.5577 21.9426C18.5577 23.5508 17.3762 24.6707 15.6923 24.6707C14.459 24.6707 13.5622 24.1851 12.8156 23.0889L13.8626 22.0807C14.2356 22.8022 14.8583 23.189 15.6313 23.189C16.3545 23.189 16.8896 22.6902 16.8896 22.0171C16.8896 21.6682 16.7275 21.3687 16.4036 21.1572C16.2408 21.057 15.9179 20.9081 15.2833 20.684C13.7612 20.1364 13.2393 19.5503 13.2393 18.4057C13.2393 17.046 14.3605 16.0252 15.8306 16.0252C16.7416 16.0252 17.5752 16.3366 18.272 16.9461L17.424 18.0564C17.0019 17.5833 16.6026 17.3836 16.1173 17.3836C15.4188 17.3836 14.91 17.7814 14.91 18.3046ZM10.5846 24.4709H12.2053V16.1625H10.5846V24.4709ZM7.27202 22.4038C6.76294 22.8638 6.10138 23.0644 5.05432 23.0644H4.61938V17.57H5.05432C6.10138 17.57 6.73694 17.7575 7.27202 18.2422C7.83247 18.741 8.16951 19.5146 8.16951 20.3103C8.16951 21.108 7.83247 21.905 7.27202 22.4038ZM5.37884 16.1625H3V24.4706H5.36632C6.62459 24.4706 7.53299 24.174 8.33064 23.5115C9.27852 22.7274 9.83896 21.5452 9.83896 20.3225C9.83896 17.8705 8.00709 16.1625 5.37884 16.1625ZM36.1203 16.1625L38.3357 21.7432L40.5801 16.1625H42.3368L38.7476 24.6841H37.8754L34.3497 16.1625H36.1203ZM43.0697 24.4708H47.6656V23.0642H44.689V20.8215H47.5561V19.4142H44.689V17.5702H47.6656V16.1623H43.0697V24.4708ZM50.3576 19.9874H50.831C51.8662 19.9874 52.4148 19.5377 52.4148 18.7025C52.4148 17.894 51.8662 17.4712 50.8567 17.4712H50.3576V19.9874ZM51.1421 16.1622C53.0109 16.1622 54.0823 17.0597 54.0823 18.6152C54.0823 19.8873 53.4102 20.7225 52.1895 20.9706L54.8052 24.4707H52.8122L50.5691 21.133H50.3576V24.4707H48.7388V16.1622H51.1421Z"
+                                    fill="#1D1D1B"></path>
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M34.1585 22.7268C35.4738 20.67 34.8731 17.9376 32.8166 16.6224V16.6224C30.76 15.3072 28.0271 15.9076 26.7117 17.9644V17.9644C25.3967 20.0206 25.9977 22.7539 28.0542 24.0691V24.0691C30.1107 25.3843 32.8434 24.783 34.1585 22.7268Z"
+                                    fill="url(#paint0_linear_545_4255)"></path>
+                                <defs>
+                                    <linearGradient id="paint0_linear_545_4255" x1="36.5397" y1="19.0034" x2="29.0929"
+                                        y2="14.241" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#F6A000"></stop>
+                                        <stop offset="0.623918" stop-color="#E47E02"></stop>
+                                        <stop offset="1" stop-color="#D36002"></stop>
+                                    </linearGradient>
+                                </defs>
+                            </g>
+                        </svg>
+                    </a>
+                    <div class="flex w-full">
+                        <a href="../public/cart.html" id="addToCart"
+                            class="ml-auto flex-1 lg:flex-none bg-red-600 hover:bg-red-800 text-white font-semibold rounded-lg px-6 py-3 shadow font-[figtree]"
+                            type="button">
+                            Checkout
+                        </a>
+                    </div>
+                </div>
+
+
+
+                <!-- Mobile sticky CTA -->
+                <div id="mobileCta" class="fixed left-0 right-0 bottom-4 px-4 md:hidden z-50">
+                    <div class="max-w-3xl mx-auto">
+                        <button id="mobileAdd" class="w-full bg-red-600 text-white rounded-full py-3 font-semibold shadow-lg font-[figtree] z-50
+                            ">Add
+                            to
+                            Cart — #93,000</button>
+                    </div>
+                </div>
+
+            </aside>
+        </section>
+    </main>
+
+    <!-- Related products -->
+    <section class="max-w-6xl mx-auto px-4 py-12 z-10">
+        <h2 class="text-3xl font-extrabold font-[figtree] text-center mb-2">Related Products</h2>
+        <p class="text-center mx-auto mb-8 mt-2 text-gray-600 max-w-xl font-[hankengrotesk]">
+            Explore a wide range of styles, handpicked to suit every taste and need.
+        </p>
+
+        <!-- Product Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Card 1 -->
+            <!-- Single Product Card -->
+            <div class="bg-white rounded-lg overflow-hidden shadow group">
+                <!-- Image + Overlay + Icons -->
+                <div class="relative">
+                    <img src="../public/assets/images/M-NIKE+SHOX+R4.jpg" alt="Flowline Dresses"
+                        class="w-full h-64 object-cover" />
+
+                    <!-- Dark overlay on hover -->
+                    <div
+                        class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity">
+                    </div>
+
+                    <!-- Cart & Quick View icons in top-right -->
+                    <div
+                        class="absolute top-2 right-2 flex space-x-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <button class="p-2 bg-white rounded-full hover:bg-gray-100 transition" aria-label="Add to cart">
+                            <!-- cart icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-800" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path d="M3 3h2l.4 2M7 13h10l4-8H5.4" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <circle cx="7" cy="21" r="1" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <circle cx="17" cy="21" r="1" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                        <button onclick="openModal('../public/assets/images/M-NIKE+SHOX+R4.jpg')"
+                            class="p-2 bg-white rounded-full hover:bg-gray-100 transition" aria-label="Quick view">
+                            <!-- eye icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-800" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path d="M2.458 12C3.732 7.943 7.523 5 12 5
+               c4.478 0 8.268 2.943 9.542 7
+               -1.274 4.057-5.064 7-9.542 7
+               -4.477 0-8.268-2.943-9.542-7z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card Body -->
+                <div class="p-4 space-y-3">
+                    <h3 class="font-bold font-[figtree]">Nike Shoe R4</h3>
+                    <button class="px-2 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 transition">
+                        MEN
+                    </button>
+                    <p class="text-black font-[hankengrotesk] font-semibold">#280,000.00</p>
+
+                    <!-- Size Buttons -->
+                    <div class="flex space-x-2">
+                        <button class="px-2 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 transition">
+                            M
+                        </button>
+                        <button class="px-2 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 transition">
+                            L
+                        </button>
+                        <button class="px-2 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 transition">
+                            XL
+                        </button>
+                    </div>
+
+                    <!-- Color Palette -->
+                    <div class="flex space-x-2">
+                        <span class="block h-4 w-4 bg-black border rounded-sm"></span>
+                        <span class="block h-4 w-4 bg-gray-300 border rounded-sm"></span>
+                        <span class="block h-4 w-4 bg-orange-600 border rounded-sm"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bg-white rounded-lg overflow-hidden shadow group">
+                <!-- Image + Overlay + Icons -->
+                <div class="relative">
+                    <img src="../public/assets/images/W-MNS+AIR+FORCE+1+07+LX.jpg" alt="Flowline Dresses"
+                        class="w-full h-64 object-cover" />
+
+                    <!-- Dark overlay on hover -->
+                    <div
+                        class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity">
+                    </div>
+
+                    <!-- Cart & Quick View icons in top-right -->
+                    <div
+                        class="absolute top-2 right-2 flex space-x-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <button class="p-2 bg-white rounded-full hover:bg-gray-100 transition" aria-label="Add to cart">
+                            <!-- cart icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-800" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path d="M3 3h2l.4 2M7 13h10l4-8H5.4" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <circle cx="7" cy="21" r="1" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <circle cx="17" cy="21" r="1" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                        <button onclick="openModal('../public/assets/images/W-MNS+AIR+FORCE+1+07+LX.jpg')"
+                            class="p-2 bg-white rounded-full hover:bg-gray-100 transition" aria-label="Quick view">
+                            <!-- eye icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-800" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path d="M2.458 12C3.732 7.943 7.523 5 12 5
+               c4.478 0 8.268 2.943 9.542 7
+               -1.274 4.057-5.064 7-9.542 7
+               -4.477 0-8.268-2.943-9.542-7z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card Body -->
+                <div class="p-4 space-y-3">
+                    <h3 class="font-bold font-[figtree]">MNS Air Force 107 LX</h3>
+                    <button class="px-2 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 transition">
+                        WOMEN
+                    </button>
+                    <p class="text-black font-[hankengrotesk] font-semibold">#245,000.00</p>
+
+                    <!-- Size Buttons -->
+                    <div class="flex space-x-2">
+                        <button class="px-2 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 transition">
+                            M
+                        </button>
+                        <button class="px-2 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 transition">
+                            L
+                        </button>
+                        <button class="px-2 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 transition">
+                            XL
+                        </button>
+                    </div>
+
+                    <!-- Color Palette -->
+                    <div class="flex space-x-2">
+                        <span class="block h-4 w-4 bg-black border rounded-sm"></span>
+                        <span class="block h-4 w-4 bg-gray-300 border rounded-sm"></span>
+                        <!-- <span class="block h-4 w-4 bg-blue-600 border rounded-sm"></span> -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bg-white rounded-lg overflow-hidden shadow group">
+                <!-- Image + Overlay + Icons -->
+                <div class="relative">
+                    <img src="../public/assets/images/KIDS- NIKE+AIR+MAX+270+(GS).jpg" alt="Flowline Dresses"
+                        class="w-full h-64 object-cover" />
+
+                    <!-- Dark overlay on hover -->
+                    <div
+                        class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity">
+                    </div>
+
+                    <!-- Cart & Quick View icons in top-right -->
+                    <div
+                        class="absolute top-2 right-2 flex space-x-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <button class="p-2 bg-white rounded-full hover:bg-gray-100 transition" aria-label="Add to cart">
+                            <!-- cart icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-800" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path d="M3 3h2l.4 2M7 13h10l4-8H5.4" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <circle cx="7" cy="21" r="1" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <circle cx="17" cy="21" r="1" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                        <button onclick="openModal('../public/assets/images/KIDS- NIKE+AIR+MAX+270+(GS).jpg')"
+                            class="p-2 bg-white rounded-full hover:bg-gray-100 transition" aria-label="Quick view">
+                            <!-- eye icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-800" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path d="M2.458 12C3.732 7.943 7.523 5 12 5
+               c4.478 0 8.268 2.943 9.542 7
+               -1.274 4.057-5.064 7-9.542 7
+               -4.477 0-8.268-2.943-9.542-7z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card Body -->
+                <div class="p-4 space-y-3">
+                    <h3 class="font-bold font-[figtree]">Nike Air Max 270 GS</h3>
+                    <button class="px-2 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 transition">
+                        MEN
+                    </button>
+                    <p class="text-black font-[hankengrotesk] font-semibold">#184,000.00</p>
+
+                    <!-- Size Buttons -->
+                    <div class="flex space-x-2">
+                        <button class="px-2 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 transition">
+                            M
+                        </button>
+                        <button class="px-2 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 transition">
+                            L
+                        </button>
+                        <button class="px-2 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 transition">
+                            XL
+                        </button>
+                    </div>
+
+                    <!-- Color Palette -->
+                    <div class="flex space-x-2">
+                        <span class="block h-4 w-4 bg-green-500 border rounded-sm"></span>
+                        <span class="block h-4 w-4 bg-pink-400 border rounded-sm"></span>
+                        <span class="block h-4 w-4 bg-blue-600 border rounded-sm"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-12 relative">
+        <div class="max-w-6xl mx-auto px-4">
+
+            <!-- Brand + Social -->
+            <div class="flex flex-col items-center md:flex-row md:justify-between mb-12 space-y-4 md:space-y-0">
+                <div class="text-2xl sm:text-3xl font-bold font-[figtree]">
+                    <a href="../public/index.html">Luxera</a>
+                </div>
+                <div class="text-center md:text-right">
+                    <div class="text-sm font-[figtree]">Follow Us On Social Media</div>
+                    <div class="flex space-x-4 justify-center md:justify-end mt-2">
+
+                        <!-- Facebook -->
+                        <a href="https://web.facebook.com/awolaja.jude/" class="hover:text-[#00ff42] text-white">
+                            <svg class="h-5 w-5" fill="#ffffff" viewBox="0 0 1920.00 1920.00"
+                                xmlns="http://www.w3.org/2000/svg" stroke="#ffffff" stroke-width="0.019200000000000002">
+                                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                <g id="SVGRepo_iconCarrier">
+                                    <path
+                                        d="m1416.013 791.915-30.91 225.617h-371.252v789.66H788.234v-789.66H449.808V791.915h338.426V585.137c0-286.871 176.207-472.329 449.09-472.329 116.87 0 189.744 6.205 231.822 11.845l-3.272 213.66-173.5.338c-4.737-.451-117.771-9.25-199.332 65.655-52.568 48.169-79.191 117.433-79.191 205.65v181.96h402.162Zm-247.276-304.018c44.446-41.401 113.71-36.889 118.787-36.663l289.467-.113 6.204-417.504-43.544-10.717C1511.675 16.02 1426.053 0 1237.324 0 901.268 0 675.425 235.206 675.425 585.137v93.97H337v451.234h338.425V1920h451.234v-789.66h356.7l61.932-451.233H1126.66v-69.152c0-54.937 14.214-96 42.078-122.058Z"
+                                        fill-rule="evenodd"></path>
+                                </g>
+                            </svg>
+                        </a>
+
+                        <!-- Twitter -->
+                        <a href="https://x.com/0xdefi_king" class="hover:text-white">
+                            <svg class="h-5 w-5" fill="#ffffff" xmlns="http://www.w3.org/2000/svg"
+                                preserveAspectRatio="xMidYMid" viewBox="0 0 31.812 26" stroke="#ffffff">
+                                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                <g id="SVGRepo_iconCarrier">
+                                    <path
+                                        d="M20.877,2.000 C22.519,2.000 24.382,2.652 25.426,3.738 C26.724,3.486 27.949,3.025 29.050,2.386 C28.625,3.687 27.718,4.779 26.540,5.469 C27.693,5.332 28.797,5.035 29.820,4.590 C29.054,5.707 28.087,6.690 26.971,7.477 C26.981,7.715 26.987,7.955 26.987,8.195 C26.987,15.562 21.445,24.000 10.939,24.000 C7.715,24.000 4.507,23.133 1.982,21.551 C2.428,21.605 2.883,21.631 3.343,21.631 C6.019,21.631 8.482,20.740 10.439,19.242 C7.937,19.199 5.827,17.586 5.103,15.373 C5.450,15.437 5.810,15.473 6.178,15.473 C6.696,15.473 7.203,15.406 7.681,15.277 C5.068,14.768 3.100,12.514 3.100,9.813 C3.100,9.787 3.100,9.764 3.100,9.740 C3.871,10.158 4.750,10.410 5.687,10.440 C4.154,9.437 3.147,7.734 3.147,5.799 C3.147,4.777 3.428,3.818 3.919,2.998 C6.735,6.367 10.945,8.588 15.693,8.822 C15.594,8.414 15.543,7.984 15.543,7.553 C15.543,4.473 17.721,2.000 20.877,2.000 M29.820,4.590 L29.825,4.590 M20.877,-0.000 C17.033,-0.000 14.060,2.753 13.614,6.552 C10.425,5.905 7.524,4.204 5.440,1.711 C5.061,1.257 4.503,0.998 3.919,0.998 C3.867,0.998 3.815,1.000 3.763,1.004 C3.123,1.055 2.547,1.413 2.216,1.966 C1.525,3.122 1.159,4.447 1.159,5.799 C1.159,6.700 1.321,7.579 1.625,8.400 C1.300,8.762 1.113,9.238 1.113,9.740 L1.113,9.813 C1.113,11.772 1.882,13.589 3.160,14.952 C3.087,15.294 3.103,15.655 3.215,15.998 C3.657,17.348 4.459,18.510 5.499,19.396 C4.800,19.552 4.079,19.631 3.343,19.631 C2.954,19.631 2.577,19.609 2.222,19.565 C2.141,19.556 2.061,19.551 1.981,19.551 C1.148,19.551 0.391,20.078 0.108,20.886 C-0.202,21.770 0.140,22.753 0.932,23.249 C3.764,25.023 7.318,26.000 10.939,26.000 C17.778,26.000 22.025,22.843 24.383,20.195 C27.243,16.984 28.907,12.718 28.972,8.455 C29.899,7.682 30.717,6.790 31.410,5.792 C31.661,5.458 31.810,5.041 31.810,4.590 C31.810,3.909 31.473,3.308 30.958,2.946 C31.181,2.176 30.925,1.342 30.303,0.833 C29.940,0.537 29.496,0.386 29.049,0.386 C28.708,0.386 28.365,0.474 28.056,0.654 C27.391,1.040 26.680,1.344 25.931,1.562 C24.555,0.592 22.688,-0.000 20.877,-0.000 L20.877,-0.000 Z">
+                                    </path>
+                                </g>
+                            </svg>
+
+                            <!-- Instagram -->
+                            <a href="https://www.instagram.com/a.adedotun27/" class="hover:text-white">
+                                <svg class="'h-5 w-5" viewBox="0 0 24.00 24.00" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg" stroke="#ffffff"
+                                    stroke-width="0.00024000000000000003">
+                                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                    <g id="SVGRepo_iconCarrier">
+                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                            d="M12 18C15.3137 18 18 15.3137 18 12C18 8.68629 15.3137 6 12 6C8.68629 6 6 8.68629 6 12C6 15.3137 8.68629 18 12 18ZM12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16Z"
+                                            fill="#ffffff"></path>
+                                        <path
+                                            d="M18 5C17.4477 5 17 5.44772 17 6C17 6.55228 17.4477 7 18 7C18.5523 7 19 6.55228 19 6C19 5.44772 18.5523 5 18 5Z"
+                                            fill="#ffffff"></path>
+                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                            d="M1.65396 4.27606C1 5.55953 1 7.23969 1 10.6V13.4C1 16.7603 1 18.4405 1.65396 19.7239C2.2292 20.8529 3.14708 21.7708 4.27606 22.346C5.55953 23 7.23969 23 10.6 23H13.4C16.7603 23 18.4405 23 19.7239 22.346C20.8529 21.7708 21.7708 20.8529 22.346 19.7239C23 18.4405 23 16.7603 23 13.4V10.6C23 7.23969 23 5.55953 22.346 4.27606C21.7708 3.14708 20.8529 2.2292 19.7239 1.65396C18.4405 1 16.7603 1 13.4 1H10.6C7.23969 1 5.55953 1 4.27606 1.65396C3.14708 2.2292 2.2292 3.14708 1.65396 4.27606ZM13.4 3H10.6C8.88684 3 7.72225 3.00156 6.82208 3.0751C5.94524 3.14674 5.49684 3.27659 5.18404 3.43597C4.43139 3.81947 3.81947 4.43139 3.43597 5.18404C3.27659 5.49684 3.14674 5.94524 3.0751 6.82208C3.00156 7.72225 3 8.88684 3 10.6V13.4C3 15.1132 3.00156 16.2777 3.0751 17.1779C3.14674 18.0548 3.27659 18.5032 3.43597 18.816C3.81947 19.5686 4.43139 20.1805 5.18404 20.564C5.49684 20.7234 5.94524 20.8533 6.82208 20.9249C7.72225 20.9984 8.88684 21 10.6 21H13.4C15.1132 21 16.2777 20.9984 17.1779 20.9249C18.0548 20.8533 18.5032 20.7234 18.816 20.564C19.5686 20.1805 20.1805 19.5686 20.564 18.816C20.7234 18.5032 20.8533 18.0548 20.9249 17.1779C20.9984 16.2777 21 15.1132 21 13.4V10.6C21 8.88684 20.9984 7.72225 20.9249 6.82208C20.8533 5.94524 20.7234 5.49684 20.564 5.18404C20.1805 4.43139 19.5686 3.81947 18.816 3.43597C18.5032 3.27659 18.0548 3.14674 17.1779 3.0751C16.2777 3.00156 15.1132 3 13.4 3Z"
+                                            fill="#ffffff"></path>
+                                    </g>
+                                </svg>
+                            </a>
+
+                            <!-- LinkedIn -->
+                            <a href="https://www.linkedin.com/in/adedotun-awolaja" class="hover:text-white">
+                                <svg class="h-5 w-5" viewBox="0 0 20 20" version="1.1"
+                                    xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                                    fill="#ffffff">
+                                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                    <g id="SVGRepo_iconCarrier">
+                                        <title>linkedin [#ffffff]</title>
+                                        <desc>Created with Sketch.</desc>
+                                        <defs> </defs>
+                                        <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                            <g id="Dribbble-Light-Preview"
+                                                transform="translate(-180.000000, -7479.000000)" fill="#ffffff">
+                                                <g id="icons" transform="translate(56.000000, 160.000000)">
+                                                    <path
+                                                        d="M144,7339 L140,7339 L140,7332.001 C140,7330.081 139.153,7329.01 137.634,7329.01 C135.981,7329.01 135,7330.126 135,7332.001 L135,7339 L131,7339 L131,7326 L135,7326 L135,7327.462 C135,7327.462 136.255,7325.26 139.083,7325.26 C141.912,7325.26 144,7326.986 144,7330.558 L144,7339 L144,7339 Z M126.442,7323.921 C125.093,7323.921 124,7322.819 124,7321.46 C124,7320.102 125.093,7319 126.442,7319 C127.79,7319 128.883,7320.102 128.883,7321.46 C128.884,7322.819 127.79,7323.921 126.442,7323.921 L126.442,7323.921 Z M124,7339 L129,7339 L129,7326 L124,7326 L124,7339 Z"
+                                                        id="linkedin-[#ffffff]"> </path>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </svg>
+                            </a>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="border-t border-gray-600 px-8 my-6" />
+
+
+            <!-- Columns -->
+            <div class="flex flex-wrap -mx-4 mb-12">
+
+                <!-- About -->
+                <div class="w-1/2 md:w-1/4 px-4 mb-8">
+                    <h4 class="font-semibold mb-2 text-lg font-[figtree] uppercase">Quick Links</h4>
+                    <ul class="space-y-1 text-sm ">
+                        <li><a href="#" class="hover:text-red-600 font-[hankengrotesk]">Home</a></li>
+                        <li><a href="#" class="hover:text-red-600 font-[hankengrotesk]">Shop</a></li>
+                        <li><a href="#" class="hover:text-red-600 font-[hankengrotesk]">About</a></li>
+                        <li><a href="#" class="hover:text-red-600 font-[hankengrotesk]">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Categories -->
+                <div class="w-1/2 md:w-1/4 px-4 mb-8">
+                    <h4 class="font-semibold mb-2 text-lg font-[figtree] uppercase">Shop</h4>
+                    <ul class="space-y-1 text-sm">
+                        <li><a href="#" class="hover:text-red-600 font-[hankengrotesk]">Mens Wear</a></li>
+                        <li><a href="#" class="hover:text-red-600 font-[hankengrotesk]">Womens Wear</a></li>
+                        <li><a href="#" class="hover:text-red-600 font-[hankengrotesk]">Kids Wear</a></li>
+                        <li><a href="#" class="hover:text-red-600 font-[hankengrotesk]">Accessories</a></li>
+                    </ul>
+                </div>
+
+                <!-- Help -->
+                <div class="w-1/2 md:w-1/4 px-4 mb-8">
+                    <h4 class="font-semibold mb-2 text-lg font-[figtree] uppercase">Help</h4>
+                    <ul class="space-y-1 text-sm">
+                        <li><a href="#" class="hover:text-red-600 font-[hankengrotesk]">FAQ'S</a></li>
+                        <li><a href="#" class="hover:text-red-600 font-[hankengrotesk]">Return Policy</a></li>
+                        <li><a href="#" class="hover:text-red-600 font-[hankengrotesk]">Order Status</a></li>
+                        <li><a href="#" class="hover:text-red-600 font-[hankengrotesk]">Shipping & Delivery</a></li>
+                    </ul>
+                </div>
+
+                <!-- My Profile -->
+                <div class="w-1/2 md:w-1/4 px-4 mb-8">
+                    <h4 class="font-semibold mb-2 text-lg font-[figtree] uppercase">My Profile</h4>
+                    <ul class="space-y-1 text-sm">
+                        <li><a href="#" class="hover:text-red-600 font-[hankengrotesk]">My Account</a></li>
+                        <li><a href="#" class="hover:text-red-600 font-[hankengrotesk]">Track Order</a></li>
+                        <li><a href="#" class="hover:text-red-600 font-[hankengrotesk]">My Cart</a></li>
+                        <li><a href="#" class="hover:text-red-600 font-[hankengrotesk]">Order History</a></li>
+                    </ul>
+                </div>
+
+                <!-- Get in Touch -->
+                <div class="w-1/2 md:w-1/4 px-4 mb-8">
+                    <h4 class="font-semibold mb-2 text-lg font-[figtree] uppercase">Get in Touch</h4>
+                    <p class="text-xs mb-2 font-[hankengrotesk]">We don't send spam so don't worry.</p>
+                    <form class="flex flex-col space-y-2">
+                        <input type="email" placeholder="Your Email..."
+                            class="px-3 py-2 rounded bg-white text-gray-600 text-sm font-[marcellus] focus:ring-2 focus:ring-orange-500"
+                            required />
+                        <button type="submit" class="bg-red-600  text-white hover:text-white hover:bg-red-800 py-2 rounded 
+                     text-base font-[figtree] w-full md:w-auto transition">
+                            Submit
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <hr class="border-t border-gray-600 px-8 my-6" />
+
+
+            <!-- Bottom Links & Copyright -->
+            <div
+                class="flex flex-col items-center text-xs md:flex-col md:space-x-4 md:space-y-1 lg:flex-col lg:space-x-0 lg:space-y-1">
+                <div class="flex space-x-1 mb-2 md:mb-0">
+                    <a href="#" class="hover:text-red-600 font-[figtree]">Help</a>
+                    <span>|</span>
+                    <a href="#" class="hover:text-red-600 font-[figtree]">Term Conditions</a>
+                    <span>|</span>
+                    <a href="#" class="hover:text-red-600 font-[figtree]">Security</a>
+                    <span>|</span>
+                    <a href="#" class="hover:text-red-600 font-[figtree]">Privacy Policy</a>
+                </div>
+                <div> &copy; <a href="./index.html">2025 DMH Academy</a>. All Rights Reserved.</div>
+                <div class="flex space-x-4 justify-center md:justify-end mt-2">
+                    <a href="#">
+                        <svg class="h-8 w-8" viewBox="0 -9 58 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                            <g id="SVGRepo_iconCarrier">
+                                <rect x="0.5" y="0.5" width="57" height="39" rx="3.5" fill="white" stroke="#F3F3F3">
+                                </rect>
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M26.4388 20.2562L26.6913 18.6477L26.1288 18.6346H23.4429L25.3095 6.76505C25.3153 6.72911 25.3341 6.69575 25.3616 6.67201C25.3892 6.64827 25.4243 6.63525 25.4611 6.63525H29.9901C31.4937 6.63525 32.5313 6.94897 33.073 7.56826C33.327 7.85879 33.4887 8.16246 33.567 8.49653C33.6491 8.84713 33.6505 9.26596 33.5704 9.77689L33.5646 9.81405V10.1415L33.8186 10.2858C34.0324 10.3996 34.2024 10.5298 34.3328 10.6788C34.55 10.9273 34.6905 11.2431 34.7499 11.6173C34.8113 12.0022 34.791 12.4604 34.6905 12.979C34.5746 13.5755 34.3873 14.0951 34.1343 14.5202C33.9016 14.9119 33.6052 15.2369 33.2531 15.4886C32.9171 15.7279 32.5178 15.9095 32.0664 16.0257C31.6288 16.1399 31.1301 16.1975 30.583 16.1975H30.2305C29.9786 16.1975 29.7338 16.2886 29.5416 16.4517C29.3489 16.6183 29.2215 16.8459 29.1824 17.0947L29.1558 17.2396L28.7096 20.0747L28.6894 20.1787C28.684 20.2117 28.6748 20.2281 28.6613 20.2392C28.6493 20.2494 28.632 20.2562 28.615 20.2562H26.4388"
+                                    fill="#28356A"></path>
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M34.0589 9.85181C34.0455 9.93848 34.03 10.027 34.0126 10.1181C33.4154 13.1934 31.372 14.2558 28.7623 14.2558H27.4335C27.1143 14.2558 26.8453 14.4881 26.7957 14.8038L25.9227 20.3573C25.8904 20.5647 26.0497 20.7514 26.2582 20.7514H28.615C28.894 20.7514 29.1311 20.5481 29.1751 20.2721L29.1982 20.1521L29.6419 17.3281L29.6705 17.1732C29.7139 16.8962 29.9515 16.6928 30.2305 16.6928H30.583C32.8663 16.6928 34.6538 15.7632 35.1763 13.0728C35.3944 11.9489 35.2815 11.0105 34.704 10.3505C34.5293 10.1516 34.3125 9.98635 34.0589 9.85181"
+                                    fill="#298FC2"></path>
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M33.4342 9.60206C33.3429 9.57534 33.2488 9.5512 33.1522 9.52936C33.0551 9.50807 32.9557 9.48922 32.8533 9.47267C32.4951 9.41462 32.1025 9.38708 31.682 9.38708H28.1322C28.0447 9.38708 27.9617 9.40689 27.8874 9.44269C27.7236 9.52163 27.602 9.67707 27.5726 9.86736L26.8174 14.6641L26.7957 14.8039C26.8454 14.4882 27.1144 14.2558 27.4335 14.2558H28.7623C31.372 14.2558 33.4154 13.1929 34.0127 10.1181C34.0305 10.0271 34.0455 9.93856 34.0589 9.85189C33.9078 9.77146 33.7442 9.7027 33.568 9.64411C33.5244 9.62959 33.4795 9.61562 33.4342 9.60206"
+                                    fill="#22284F"></path>
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M27.5726 9.86737C27.6021 9.67708 27.7236 9.52165 27.8874 9.44325C27.9622 9.40731 28.0447 9.38751 28.1322 9.38751H31.682C32.1025 9.38751 32.4951 9.41518 32.8534 9.47323C32.9557 9.48964 33.0551 9.50863 33.1522 9.52992C33.2488 9.55162 33.3429 9.5759 33.4342 9.60248C33.4795 9.61605 33.5244 9.63015 33.5684 9.64412C33.7446 9.70272 33.9084 9.77202 34.0595 9.85191C34.2372 8.71545 34.058 7.94168 33.4453 7.241C32.7698 6.46953 31.5507 6.1394 29.9906 6.1394H25.4615C25.1429 6.1394 24.8711 6.37174 24.8218 6.68803L22.9354 18.6796C22.8982 18.9168 23.0807 19.1309 23.3193 19.1309H26.1153L27.5726 9.86737"
+                                    fill="#28356A"></path>
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M13.0946 23.5209H9.79248C9.56648 23.5209 9.3743 23.6855 9.339 23.9093L8.00345 32.4009C7.97695 32.5686 8.10638 32.7195 8.27584 32.7195H9.85225C10.0782 32.7195 10.2704 32.555 10.3057 32.3308L10.6659 30.0404C10.7006 29.8162 10.8932 29.6516 11.1188 29.6516H12.1641C14.3393 29.6516 15.5946 28.5959 15.9226 26.5042C16.0703 25.589 15.9288 24.87 15.5014 24.3664C15.0321 23.8134 14.1997 23.5209 13.0946 23.5209ZM13.4755 26.6224C13.2949 27.8106 12.3896 27.8106 11.5143 27.8106H11.0159L11.3655 25.5914C11.3863 25.4573 11.5021 25.3585 11.6374 25.3585H11.8658C12.4621 25.3585 13.0246 25.3585 13.3152 25.6994C13.4886 25.9027 13.5416 26.2049 13.4755 26.6224Z"
+                                    fill="#28356A"></path>
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M23.0496 26.5199H21.4683C21.3336 26.5199 21.2171 26.6187 21.1964 26.7528L21.1264 27.1963L21.0159 27.0356C20.6736 26.5373 19.9101 26.3707 19.1483 26.3707C17.4008 26.3707 15.9084 27.698 15.6177 29.5598C15.4666 30.4885 15.6814 31.3766 16.2068 31.9959C16.6887 32.5653 17.3782 32.8026 18.1985 32.8026C19.6065 32.8026 20.3871 31.8947 20.3871 31.8947L20.3167 32.3354C20.2902 32.5038 20.4196 32.6549 20.5881 32.6549H22.0124C22.2389 32.6549 22.4301 32.4903 22.4659 32.2661L23.3205 26.8385C23.3475 26.6714 23.2185 26.5199 23.0496 26.5199ZM20.8453 29.6064C20.6928 30.5122 19.9759 31.1204 19.0613 31.1204C18.6022 31.1204 18.2353 30.9727 17.9995 30.6929C17.7658 30.415 17.6771 30.0194 17.7513 29.5787C17.8939 28.6805 18.6229 28.0524 19.5235 28.0524C19.9725 28.0524 20.3375 28.2022 20.578 28.4843C20.8188 28.7695 20.9145 29.1676 20.8453 29.6064Z"
+                                    fill="#28356A"></path>
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M31.3495 26.6556H29.7604C29.6088 26.6556 29.4664 26.7312 29.3805 26.8576L27.1888 30.095L26.2598 26.9839C26.2014 26.7892 26.0223 26.6556 25.8195 26.6556H24.2581C24.0682 26.6556 23.9365 26.8416 23.9968 27.0208L25.7471 32.1718L24.1016 34.5014C23.9722 34.6849 24.1025 34.9372 24.3261 34.9372H25.9132C26.0639 34.9372 26.2048 34.8635 26.2903 34.7397L31.5754 27.089C31.702 26.906 31.572 26.6556 31.3495 26.6556"
+                                    fill="#28356A"></path>
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M36.6469 23.5209H33.3444C33.1189 23.5209 32.9267 23.6855 32.8914 23.9093L31.5559 32.4009C31.5294 32.5686 31.6588 32.7195 31.8273 32.7195H33.5221C33.6794 32.7195 33.8141 32.6044 33.8387 32.4475L34.2178 30.0404C34.2525 29.8162 34.4453 29.6516 34.6707 29.6516H35.7156C37.8912 29.6516 39.1461 28.5959 39.4745 26.5042C39.6227 25.589 39.4803 24.87 39.0529 24.3664C38.584 23.8134 37.7521 23.5209 36.6469 23.5209ZM37.0279 26.6224C36.8478 27.8106 35.9424 27.8106 35.0666 27.8106H34.5689L34.9189 25.5914C34.9396 25.4573 35.0545 25.3585 35.1902 25.3585H35.4186C36.0144 25.3585 36.5774 25.3585 36.868 25.6994C37.0414 25.9027 37.094 26.2049 37.0279 26.6224Z"
+                                    fill="#298FC2"></path>
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M46.5999 26.5199H45.0195C44.8839 26.5199 44.7685 26.6187 44.7482 26.7528L44.6782 27.1963L44.5671 27.0356C44.2248 26.5373 43.4619 26.3707 42.6999 26.3707C40.9526 26.3707 39.4607 27.698 39.1701 29.5598C39.0194 30.4885 39.2332 31.3766 39.7585 31.9959C40.2415 32.5653 40.9299 32.8026 41.7503 32.8026C43.1582 32.8026 43.9389 31.8947 43.9389 31.8947L43.8685 32.3354C43.842 32.5038 43.9713 32.6549 44.1408 32.6549H45.5647C45.7902 32.6549 45.9823 32.4903 46.0176 32.2661L46.8727 26.8385C46.8988 26.6714 46.7693 26.5199 46.5999 26.5199ZM44.3958 29.6064C44.2442 30.5122 43.5262 31.1204 42.6116 31.1204C42.1534 31.1204 41.7856 30.9727 41.5498 30.6929C41.3163 30.415 41.2283 30.0194 41.3016 29.5787C41.4451 28.6805 42.1732 28.0524 43.0738 28.0524C43.5228 28.0524 43.8878 28.2022 44.1283 28.4843C44.3701 28.7695 44.4657 29.1676 44.3958 29.6064Z"
+                                    fill="#298FC2"></path>
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M48.3324 23.7543L46.9771 32.4013C46.9506 32.569 47.0799 32.7199 47.2484 32.7199H48.611C48.8375 32.7199 49.0296 32.5554 49.0643 32.3312L50.4008 23.84C50.4275 23.6724 50.298 23.5209 50.1295 23.5209H48.6038C48.4691 23.5213 48.3532 23.6202 48.3324 23.7543"
+                                    fill="#298FC2"></path>
+                            </g>
+                        </svg>
+                    </a>
+                    <a href="#">
+                        <svg class="h-8 w-8" xmlns:dc="http://purl.org/dc/elements/1.1/"
+                            xmlns:cc="http://creativecommons.org/ns#"
+                            xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+                            xmlns:svg="http://www.w3.org/2000/svg" xmlns="http://www.w3.org/2000/svg"
+                            xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+                            xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 750 471"
+                            version="1.1" id="svg14" sodipodi:docname="visa.svg"
+                            inkscape:version="0.92.2 5c3e80d, 2017-08-06" fill="#000000">
+                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                            <g id="SVGRepo_iconCarrier">
+                                <metadata id="metadata18">
+                                    <rdf:rdf>
+                                        <cc:work rdf:about="">
+                                            <dc:format>image/svg+xml</dc:format>
+                                            <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+                                        </cc:work>
+                                    </rdf:rdf>
+                                </metadata>
+                                <sodipodi:namedview pagecolor="#ffffff" bordercolor="#666666" borderopacity="1"
+                                    objecttolerance="10" gridtolerance="10" guidetolerance="10" inkscape:pageopacity="0"
+                                    inkscape:pageshadow="2" inkscape:window-width="1515" inkscape:window-height="928"
+                                    id="namedview16" showgrid="false" inkscape:zoom="0.384" inkscape:cx="83.333333"
+                                    inkscape:cy="235.5" inkscape:window-x="2301" inkscape:window-y="293"
+                                    inkscape:window-maximized="0" inkscape:current-layer="Page-1"></sodipodi:namedview>
+                                <desc id="desc2">Created with Sketch.</desc>
+                                <defs id="defs4"></defs>
+                                <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                    <g id="visa" fill-rule="nonzero">
+                                        <rect id="Rectangle-1" fill="#0E4595" x="0" y="0" width="750" height="471"
+                                            rx="40"></rect>
+                                        <polygon id="Shape" fill="#FFFFFF"
+                                            points="278.1975 334.2275 311.5585 138.4655 364.9175 138.4655 331.5335 334.2275">
+                                        </polygon>
+                                        <path
+                                            d="M524.3075,142.6875 C513.7355,138.7215 497.1715,134.4655 476.4845,134.4655 C423.7605,134.4655 386.6205,161.0165 386.3045,199.0695 C386.0075,227.1985 412.8185,242.8905 433.0585,252.2545 C453.8275,261.8495 460.8105,267.9695 460.7115,276.5375 C460.5795,289.6595 444.1255,295.6545 428.7885,295.6545 C407.4315,295.6545 396.0855,292.6875 378.5625,285.3785 L371.6865,282.2665 L364.1975,326.0905 C376.6605,331.5545 399.7065,336.2895 423.6355,336.5345 C479.7245,336.5345 516.1365,310.2875 516.5505,269.6525 C516.7515,247.3835 502.5355,230.4355 471.7515,216.4645 C453.1005,207.4085 441.6785,201.3655 441.7995,192.1955 C441.7995,184.0585 451.4675,175.3575 472.3565,175.3575 C489.8055,175.0865 502.4445,178.8915 512.2925,182.8575 L517.0745,185.1165 L524.3075,142.6875"
+                                            id="path13" fill="#FFFFFF"></path>
+                                        <path
+                                            d="M661.6145,138.4655 L620.3835,138.4655 C607.6105,138.4655 598.0525,141.9515 592.4425,154.6995 L513.1975,334.1025 L569.2285,334.1025 C569.2285,334.1025 578.3905,309.9805 580.4625,304.6845 C586.5855,304.6845 641.0165,304.7685 648.7985,304.7685 C650.3945,311.6215 655.2905,334.1025 655.2905,334.1025 L704.8025,334.1025 L661.6145,138.4655 Z M596.1975,264.8725 C600.6105,253.5935 617.4565,210.1495 617.4565,210.1495 C617.1415,210.6705 621.8365,198.8155 624.5315,191.4655 L628.1385,208.3435 C628.1385,208.3435 638.3555,255.0725 640.4905,264.8715 L596.1975,264.8715 L596.1975,264.8725 Z"
+                                            id="Path" fill="#FFFFFF"></path>
+                                        <path
+                                            d="M 45.878906 138.46484 L 45.197266 142.53906 C 66.288263 147.64458 85.126465 155.03257 101.61914 164.22461 L 148.96484 333.91602 L 205.41992 333.84961 L 289.42383 138.46484 L 232.90234 138.46484 L 180.66211 271.96094 L 175.0957 244.83203 C 174.83824 244.00408 174.55942 243.17304 174.27344 242.3418 L 156.10742 154.99219 C 152.87742 142.59619 143.50892 138.89684 131.91992 138.46484 L 45.878906 138.46484 z "
+                                            id="path16" style="fill:#ffffff;fill-opacity:1"></path>
+                                    </g>
+                                </g>
+                            </g>
+                        </svg>
+                    </a>
+                    <a href="#">
+                        <svg class="h-8 w-8" viewBox="0 -139.5 750 750" version="1.1" xmlns="http://www.w3.org/2000/svg"
+                            xmlns:xlink="http://www.w3.org/1999/xlink" fill="#000000">
+                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                            <g id="SVGRepo_iconCarrier">
+                                <desc>Created with Sketch.</desc>
+                                <defs> </defs>
+                                <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                    <g id="verve" fill-rule="nonzero">
+                                        <rect id="Rectangle-path" fill="#00425F" x="0" y="0" width="750" height="471"
+                                            rx="40"> </rect>
+                                        <circle id="Oval" fill="#EE312A" cx="156.26347" cy="215.5" r="115.26347">
+                                        </circle>
+                                        <path
+                                            d="M156.26347,264.87251 C130.48369,206.43174 111.57857,151.84021 111.57857,151.84021 L72.05384,151.84021 C72.05384,151.84021 96.11071,221.91184 140.79561,309.54065 L171.73134,309.54065 C216.41624,221.91184 240.47311,151.84021 240.47311,151.84021 L200.94837,151.84021 C200.94837,151.84021 182.04325,206.43174 156.26347,264.87251 Z"
+                                            id="Shape" fill="#FFFFFF"> </path>
+                                        <path
+                                            d="M708.04515,257.60566 L630.71641,257.60566 C630.71641,257.60566 632.43441,283.3869 666.80307,283.3869 C683.98685,283.3869 701.17192,278.22677 701.17192,278.22677 L704.60925,305.72097 C704.60925,305.72097 687.42418,312.59491 663.36588,312.59491 C628.99845,312.59491 598.06688,295.41041 598.06688,247.29525 C598.06688,209.48978 622.12375,185.4322 656.4926,185.4322 C708.04515,185.4322 711.48248,236.98469 708.04515,257.60566 Z M654.77471,209.48978 C632.43436,209.48978 630.71641,233.54736 630.71641,233.54736 L678.83158,233.54736 C678.83158,233.54736 677.11363,209.48978 654.77471,209.48978 Z"
+                                            id="Shape" fill="#FFFFFF"> </path>
+                                        <path
+                                            d="M442.3337,216.74823 L447.48884,189.25332 C447.48884,189.25332 407.67636,177.17202 375.31538,199.56388 L375.31538,309.54067 L409.68552,309.54067 L409.68281,220.18485 C423.42925,209.87443 442.3337,216.74823 442.3337,216.74823 Z"
+                                            id="Shape" fill="#FFFFFF"> </path>
+                                        <path
+                                            d="M348.41613,257.60566 L271.08739,257.60566 C271.08739,257.60566 272.80539,283.3869 307.17405,283.3869 C324.35783,283.3869 341.54148,278.22677 341.54148,278.22677 L344.97881,305.72097 C344.97881,305.72097 327.79517,312.59491 303.73687,312.59491 C269.36802,312.59491 238.43649,295.41041 238.43649,247.29525 C238.43649,209.48978 262.49479,185.4322 296.86364,185.4322 C348.41613,185.4322 351.852,236.98469 348.41613,257.60566 Z M295.14426,209.48978 C272.80534,209.48978 271.08739,233.54736 271.08739,233.54736 L319.20256,233.54736 C319.20256,233.54736 317.4846,209.48978 295.14426,209.48978 Z"
+                                            id="Shape" fill="#FFFFFF"> </path>
+                                        <path
+                                            d="M525.80355,268.32373 C515.12048,242.341853 506.501709,215.55843 500.02729,188.22223 L465.66129,188.22677 C465.66129,188.22677 482.845,254.57171 512.05993,309.5462 L539.54717,309.5462 C568.76212,254.57171 585.94581,188.239 585.94581,188.239 L551.57981,188.239 C545.103957,215.569341 536.48521,242.34708 525.80355,268.32373 Z"
+                                            id="Shape" fill="#FFFFFF"> </path>
+                                    </g>
+                                </g>
+                            </g>
+                        </svg>
+                    </a>
+                    <a href="#">
+                        <svg class="h-8 w-8" viewBox="0 -28.5 256 256" version="1.1" xmlns="http://www.w3.org/2000/svg"
+                            xmlns:xlink="http://www.w3.org/1999/xlink" preserveAspectRatio="xMidYMid" fill="#000000">
+                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                            <g id="SVGRepo_iconCarrier">
+                                <g>
+                                    <path
+                                        d="M46.5392504,198.011312 L46.5392504,184.839826 C46.5392504,179.790757 43.4659038,176.497885 38.1973096,176.497885 C35.5630125,176.497885 32.7091906,177.375984 30.7334678,180.229806 C29.1967945,177.815034 27.0015469,176.497885 23.7086756,176.497885 C21.513428,176.497885 19.3181804,177.15646 17.5619824,179.571233 L17.5619824,176.936935 L12.9519625,176.936935 L12.9519625,198.011312 L17.5619824,198.011312 L17.5619824,186.3765 C17.5619824,182.644579 19.5377052,180.888381 22.6110518,180.888381 C25.6843984,180.888381 27.2210717,182.864103 27.2210717,186.3765 L27.2210717,198.011312 L31.8310916,198.011312 L31.8310916,186.3765 C31.8310916,182.644579 34.0263392,180.888381 36.880161,180.888381 C39.9535076,180.888381 41.490181,182.864103 41.490181,186.3765 L41.490181,198.011312 L46.5392504,198.011312 L46.5392504,198.011312 Z M114.81145,176.936935 L107.347608,176.936935 L107.347608,170.570717 L102.737589,170.570717 L102.737589,176.936935 L98.566618,176.936935 L98.566618,181.107905 L102.737589,181.107905 L102.737589,190.766995 C102.737589,195.59654 104.713311,198.450362 109.981906,198.450362 C111.957628,198.450362 114.152876,197.791787 115.689549,196.913688 L114.372401,192.962243 C113.055252,193.840341 111.518579,194.059866 110.420955,194.059866 C108.225708,194.059866 107.347608,192.742718 107.347608,190.54747 L107.347608,181.107905 L114.81145,181.107905 L114.81145,176.936935 L114.81145,176.936935 Z M153.886857,176.497885 C151.25256,176.497885 149.496362,177.815034 148.398738,179.571233 L148.398738,176.936935 L143.788718,176.936935 L143.788718,198.011312 L148.398738,198.011312 L148.398738,186.156975 C148.398738,182.644579 149.935411,180.668856 152.789233,180.668856 C153.667332,180.668856 154.764956,180.888381 155.643055,181.107905 L156.960204,176.71741 C156.082105,176.497885 154.764956,176.497885 153.886857,176.497885 L153.886857,176.497885 L153.886857,176.497885 Z M94.834697,178.693133 C92.6394495,177.15646 89.566103,176.497885 86.2732315,176.497885 C81.0046375,176.497885 77.492241,179.132183 77.492241,183.303153 C77.492241,186.81555 80.1265385,188.791272 84.736558,189.449847 L86.931806,189.669371 C89.346578,190.10842 90.6637265,190.766995 90.6637265,191.864619 C90.6637265,193.401292 88.9075285,194.498916 85.834182,194.498916 C82.7608355,194.498916 80.346063,193.401292 78.8093895,192.303668 L76.614142,195.816065 C79.0289145,197.572262 82.321786,198.450362 85.614657,198.450362 C91.7613505,198.450362 95.2737465,195.59654 95.2737465,191.645094 C95.2737465,187.913173 92.4199245,185.937451 88.0294295,185.278876 L85.834182,185.059351 C83.858459,184.839826 82.321786,184.400777 82.321786,183.083629 C82.321786,181.546955 83.858459,180.668856 86.2732315,180.668856 C88.9075285,180.668856 91.5418255,181.76648 92.858974,182.425054 L94.834697,178.693133 L94.834697,178.693133 Z M217.329512,176.497885 C214.695215,176.497885 212.939017,177.815034 211.841393,179.571233 L211.841393,176.936935 L207.231373,176.936935 L207.231373,198.011312 L211.841393,198.011312 L211.841393,186.156975 C211.841393,182.644579 213.378066,180.668856 216.231888,180.668856 C217.109987,180.668856 218.207611,180.888381 219.08571,181.107905 L220.402859,176.71741 C219.52476,176.497885 218.207611,176.497885 217.329512,176.497885 L217.329512,176.497885 L217.329512,176.497885 Z M158.496877,187.474123 C158.496877,193.840341 162.887372,198.450362 169.69264,198.450362 C172.765986,198.450362 174.961234,197.791787 177.156481,196.035589 L174.961234,192.303668 C173.205036,193.620817 171.448838,194.279391 169.473115,194.279391 C165.741194,194.279391 163.106897,191.645094 163.106897,187.474123 C163.106897,183.522678 165.741194,180.888381 169.473115,180.668856 C171.448838,180.668856 173.205036,181.32743 174.961234,182.644579 L177.156481,178.912658 C174.961234,177.15646 172.765986,176.497885 169.69264,176.497885 C162.887372,176.497885 158.496877,181.107905 158.496877,187.474123 L158.496877,187.474123 L158.496877,187.474123 Z M201.08468,187.474123 L201.08468,176.936935 L196.47466,176.936935 L196.47466,179.571233 C194.937987,177.595509 192.742739,176.497885 189.888917,176.497885 C183.961749,176.497885 179.351729,181.107905 179.351729,187.474123 C179.351729,193.840341 183.961749,198.450362 189.888917,198.450362 C192.962264,198.450362 195.157512,197.352737 196.47466,195.377015 L196.47466,198.011312 L201.08468,198.011312 L201.08468,187.474123 Z M184.181274,187.474123 C184.181274,183.742202 186.596046,180.668856 190.547492,180.668856 C194.279413,180.668856 196.91371,183.522678 196.91371,187.474123 C196.91371,191.206044 194.279413,194.279391 190.547492,194.279391 C186.596046,194.059866 184.181274,191.206044 184.181274,187.474123 L184.181274,187.474123 Z M129.080559,176.497885 C122.933866,176.497885 118.543371,180.888381 118.543371,187.474123 C118.543371,194.059866 122.933866,198.450362 129.300084,198.450362 C132.373431,198.450362 135.446777,197.572262 137.861549,195.59654 L135.666302,192.303668 C133.910104,193.620817 131.714856,194.498916 129.519609,194.498916 C126.665787,194.498916 123.811965,193.181768 123.153391,189.449847 L138.739648,189.449847 L138.739648,187.693648 C138.959173,180.888381 135.007727,176.497885 129.080559,176.497885 L129.080559,176.497885 L129.080559,176.497885 Z M129.080559,180.449331 C131.934381,180.449331 133.910104,182.20553 134.349153,185.498401 L123.372916,185.498401 C123.811965,182.644579 125.787688,180.449331 129.080559,180.449331 L129.080559,180.449331 Z M243.452958,187.474123 L243.452958,168.594995 L238.842938,168.594995 L238.842938,179.571233 C237.306265,177.595509 235.111017,176.497885 232.257196,176.497885 C226.330027,176.497885 221.720007,181.107905 221.720007,187.474123 C221.720007,193.840341 226.330027,198.450362 232.257196,198.450362 C235.330542,198.450362 237.52579,197.352737 238.842938,195.377015 L238.842938,198.011312 L243.452958,198.011312 L243.452958,187.474123 Z M226.549552,187.474123 C226.549552,183.742202 228.964324,180.668856 232.91577,180.668856 C236.647691,180.668856 239.281988,183.522678 239.281988,187.474123 C239.281988,191.206044 236.647691,194.279391 232.91577,194.279391 C228.964324,194.059866 226.549552,191.206044 226.549552,187.474123 L226.549552,187.474123 Z M72.443172,187.474123 L72.443172,176.936935 L67.833152,176.936935 L67.833152,179.571233 C66.2964785,177.595509 64.101231,176.497885 61.247409,176.497885 C55.3202405,176.497885 50.7102205,181.107905 50.7102205,187.474123 C50.7102205,193.840341 55.3202405,198.450362 61.247409,198.450362 C64.3207555,198.450362 66.5160035,197.352737 67.833152,195.377015 L67.833152,198.011312 L72.443172,198.011312 L72.443172,187.474123 Z M55.3202405,187.474123 C55.3202405,183.742202 57.735013,180.668856 61.6864585,180.668856 C65.4183795,180.668856 68.0526765,183.522678 68.0526765,187.474123 C68.0526765,191.206044 65.4183795,194.279391 61.6864585,194.279391 C57.735013,194.059866 55.3202405,191.206044 55.3202405,187.474123 Z"
+                                        fill="#000000"> </path>
+                                    <rect fill="#FF5F00" x="93.2980455" y="16.9034088" width="69.1502985"
+                                        height="124.251009"> </rect>
+                                    <path
+                                        d="M97.688519,79.0288935 C97.688519,53.783546 109.542856,31.3920209 127.763411,16.9033869 C114.3724,6.3661985 97.468994,-1.94737475e-05 79.0289145,-1.94737475e-05 C35.3434877,-1.94737475e-05 1.7258174e-06,35.3434665 1.7258174e-06,79.0288935 C1.7258174e-06,122.71432 35.3434877,158.057806 79.0289145,158.057806 C97.468994,158.057806 114.3724,151.691588 127.763411,141.1544 C109.542856,126.88529 97.688519,104.274241 97.688519,79.0288935 Z"
+                                        fill="#EB001B"> </path>
+                                    <path
+                                        d="M255.746345,79.0288935 C255.746345,122.71432 220.402859,158.057806 176.717432,158.057806 C158.277352,158.057806 141.373945,151.691588 127.982936,141.1544 C146.423015,126.665766 158.057827,104.274241 158.057827,79.0288935 C158.057827,53.783546 146.20349,31.3920209 127.982936,16.9033869 C141.373945,6.3661985 158.277352,-1.94737475e-05 176.717432,-1.94737475e-05 C220.402859,-1.94737475e-05 255.746345,35.5629913 255.746345,79.0288935 Z"
+                                        fill="#F79E1B"> </path>
+                                </g>
+                            </g>
+                        </svg>
+                    </a>
+                    <a href="#">
+                        <svg class="h-8 w-8" viewBox="0 -9 58 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                            <g id="SVGRepo_iconCarrier">
+                                <rect x="0.5" y="0.5" width="57" height="39" rx="3.5" fill="white" stroke="#F3F3F3">
+                                </rect>
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M19.0689 20.3224C19.0689 22.7645 20.9865 24.658 23.4543 24.658C24.1518 24.658 24.7494 24.5209 25.4861 24.1739V22.2663C24.8384 22.9147 24.2644 23.1763 23.5297 23.1763C21.8975 23.1763 20.739 21.9928 20.739 20.3102C20.739 18.7152 21.9341 17.4569 23.4543 17.4569C24.2272 17.4569 24.8124 17.7327 25.4861 18.3916V16.485C24.7748 16.1242 24.19 15.9746 23.4925 15.9746C21.0372 15.9746 19.0689 17.9066 19.0689 20.3224ZM14.91 18.3046C14.91 18.7536 15.1954 18.9908 16.168 19.3507C18.0114 20.0251 18.5577 20.6224 18.5577 21.9426C18.5577 23.5508 17.3762 24.6707 15.6923 24.6707C14.459 24.6707 13.5622 24.1851 12.8156 23.0889L13.8626 22.0807C14.2356 22.8022 14.8583 23.189 15.6313 23.189C16.3545 23.189 16.8896 22.6902 16.8896 22.0171C16.8896 21.6682 16.7275 21.3687 16.4036 21.1572C16.2408 21.057 15.9179 20.9081 15.2833 20.684C13.7612 20.1364 13.2393 19.5503 13.2393 18.4057C13.2393 17.046 14.3605 16.0252 15.8306 16.0252C16.7416 16.0252 17.5752 16.3366 18.272 16.9461L17.424 18.0564C17.0019 17.5833 16.6026 17.3836 16.1173 17.3836C15.4188 17.3836 14.91 17.7814 14.91 18.3046ZM10.5846 24.4709H12.2053V16.1625H10.5846V24.4709ZM7.27202 22.4038C6.76294 22.8638 6.10138 23.0644 5.05432 23.0644H4.61938V17.57H5.05432C6.10138 17.57 6.73694 17.7575 7.27202 18.2422C7.83247 18.741 8.16951 19.5146 8.16951 20.3103C8.16951 21.108 7.83247 21.905 7.27202 22.4038ZM5.37884 16.1625H3V24.4706H5.36632C6.62459 24.4706 7.53299 24.174 8.33064 23.5115C9.27852 22.7274 9.83896 21.5452 9.83896 20.3225C9.83896 17.8705 8.00709 16.1625 5.37884 16.1625ZM36.1203 16.1625L38.3357 21.7432L40.5801 16.1625H42.3368L38.7476 24.6841H37.8754L34.3497 16.1625H36.1203ZM43.0697 24.4708H47.6656V23.0642H44.689V20.8215H47.5561V19.4142H44.689V17.5702H47.6656V16.1623H43.0697V24.4708ZM50.3576 19.9874H50.831C51.8662 19.9874 52.4148 19.5377 52.4148 18.7025C52.4148 17.894 51.8662 17.4712 50.8567 17.4712H50.3576V19.9874ZM51.1421 16.1622C53.0109 16.1622 54.0823 17.0597 54.0823 18.6152C54.0823 19.8873 53.4102 20.7225 52.1895 20.9706L54.8052 24.4707H52.8122L50.5691 21.133H50.3576V24.4707H48.7388V16.1622H51.1421Z"
+                                    fill="#1D1D1B"></path>
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M34.1585 22.7268C35.4738 20.67 34.8731 17.9376 32.8166 16.6224V16.6224C30.76 15.3072 28.0271 15.9076 26.7117 17.9644V17.9644C25.3967 20.0206 25.9977 22.7539 28.0542 24.0691V24.0691C30.1107 25.3843 32.8434 24.783 34.1585 22.7268Z"
+                                    fill="url(#paint0_linear_545_4255)"></path>
+                                <defs>
+                                    <linearGradient id="paint0_linear_545_4255" x1="36.5397" y1="19.0034" x2="29.0929"
+                                        y2="14.241" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#F6A000"></stop>
+                                        <stop offset="0.623918" stop-color="#E47E02"></stop>
+                                        <stop offset="1" stop-color="#D36002"></stop>
+                                    </linearGradient>
+                                </defs>
+                            </g>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </footer>
+</body>
+<script src="../src/js/main.js"></script>
+<script src="../src/js/product.js"></script>
+
+</html>

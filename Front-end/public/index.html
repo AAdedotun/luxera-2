@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Almajiri - The Home of Thiefs</title>
+    <link rel="stylesheet" href="/output.css">
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        /* This enable backdrop blur in older browsers */
+        .backdrop-blur {
+            --tw-backdrop-blur: blur(10px);
+            backdrop-filter: var(--tw-backdrop-blur);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Mobile Sidebar -->
+    <div id="mobileMenu"
+        class="fixed inset-y-0 left-0 w-3/5 bg-white shadow-xl transform -translate-x-full transition-transform duration-300 z-50 pt-10">
+        <nav class="flex flex-col mt-20 space-y-4 px-6">
+            <a href="../public/index.html" class="text-lg font-medium">Home</a>
+            <a href="../public/shop.html" class="text-lg font-medium">Shop</a>
+            <a href="../public/blog.html" class="text-lg font-medium">Blog</a>
+            <a href="../public/about.html" class="text-lg font-medium">About</a>
+            <a href="../public/careers.html" class="text-lg font-medium">Careers</a>
+            <a href="../public/faqs.html" class="text-lg font-medium">FAQs</a>
+            <a href="../public/contact.html" class="text-lg font-medium">Contact</a>
+        </nav>
+    </div>
+    <div id="overlay"
+        class="fixed inset-0 bg-black bg-opacity-30 backdrop-blur opacity-0 pointer-events-none transition-opacity duration-300 z-40">
+    </div>
+
+    <!-- Header -->
+    <header class="fixed top-0 w-full z-50">
+        <!-- Promo Bar -->
+        <div class="bg-black text-white text-center py-2 text-sm">
+            Get 15% off on your first order
+        </div>
+        <!-- Nav -->
+        <div class="bg-gray-200 bg-opacity-100 backdrop-blur px-6 py-2 flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+
+                <!-- Logo -->
+                <a href="../public/index.html" class="text-2xl font-bold text-gray-900">LUXERA</a>
+            </div>
+            <!-- Mobile menu button -->
+            <button id="menuBtn" class="md:hidden text-gray-800 focus:outline-none">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                    <g id="SVGRepo_iconCarrier">
+                        <path d="M4 6H20M4 12H20M4 18H20" stroke="#000000" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round"></path>
+                    </g>
+                </svg>
+            </button>
+            <!-- Desktop menu -->
+            <nav class="hidden md:flex space-x-8">
+                <a href="../public/index.html" class="text-gray-800 hover:text-gray-600">Home</a>
+                <a href="../public/shop.html" class="text-gray-800 hover:text-gray-600">Shop</a>
+                <a href="../public/blog.html" class="text-gray-800 hover:text-gray-600">Blog</a>
+                <a href="../public/about.html" class="text-gray-800 hover:text-gray-600">About</a>
+                <a href="../public/careers.html" class="text-gray-800 hover:text-gray-600">Careers</a>
+                <a href="../public/faqs.html" class="text-gray-800 hover:text-gray-600">FAQs</a>
+                <a href="../public/contact.html" class="text-gray-800 hover:text-gray-600">Contact</a>
+            </nav>
+
+            <!-- User and Cart Icon -->
+            <div class="md:flex hidden md:block items-center space-x-4">
+                <a href="#" class="hover:border-2 text-2xl font-bold text-gray-900"><svg class="h-6 w-6"
+                        xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                        stroke="currentColor" class="size-6">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                    </svg>
+
+                </a>
+                <!-- Cart Icon -->
+                <a href="#" class="relative text-2xl font-bold text-gray-900">
+                    <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        stroke-width="1.5" stroke="currentColor" class="size-6">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
+                    </svg>
+                    <span class="absolute top-0 right-0 block h-2 w-2 bg-red-600 rounded-full 
+           transform translate-x-1/2 -translate-y-1/2"></span>
+
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen bg-center bg-cover"
+        style="background-image: url('https://images.unsplash.com/photo-1595341888016-a392ef81b7de?q=80&w=879&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');">
+        <div class="absolute inset-0 bg-black bg-opacity-50 z-10"></div>
+        <div class="relative z-10 flex flex-col items-center justify-center h-full px-4 text-center text-white">
+            <h1 class="text-3xl md:text-4xl font-extrabold leading-tight font-[figtree]">
+                Step into Timeless Style for Your Modern Wardrobe
+            </h1>
+            <p class="mt-4 text-lg md:text-xl max-w-2xl font-[figtree]">
+                Footwear for Men, Women, and Kids - where timeless design meets all-day comfort
+            </p>
+            <div class="mt-6 flex flex-col sm:flex-row gap-4">
+                <a href="#"
+                    class="bg-red-600 hover:bg-red-700 text-white font-semibold px-6 py-3 rounded-full transition font-[Marcellus]">
+                    EXPLORE THE COLLECTION
+                </a>
+                <button
+                    class="border-2 border-white hover:bg-white hover:text-gray-900 transition font-semibold px-6 py-3 rounded-full font-[hankengrotesk]">
+                    CUSTOMIZE
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Arrivals -->
+
+    <!-- Section Header -->
+    <section class="max-w-6xl mx-auto px-4 py-12">
+        <div class="flex flex-wrap items-center justify-between mb-8">
+            <div>
+                <h2 class="text-3xl font-extrabold font-[figtree]">New Arrivals</h2>
+                <p class="mt-2 text-gray-600 max-w-xl font-[hankengrotesk]">
+                    Be the first to wear this season's latest looks. Handpicked and freshly styled.
+                </p>
+            </div>
+            <a href="#"
+                class="mt-6 md:mt-0 inline-block text-red-600 border border-red-600 px-4 py-2 rounded-full hover:bg-red-600 transition hover:text-white font-[figtree] font-semibold text-base ease-in duration-300">
+                SEE WHAT'S NEW
+            </a>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Card 1 -->
+            <!-- Single Product Card -->
+            <div class="bg-white rounded-lg overflow-hidden shadow group">
+                <!-- Image + Overlay + Icons -->
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?q=80&w=464&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                        alt="Flowline Dresses" class="w-full h-64 object-cover" />
+
+                    <!-- Dark overlay on hover -->
+                    <div
+                        class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity">
+                    </div>
+
+                    <!-- Cart & Quick View icons in top-right -->
+                    <div
+                        class="absolute top-2 right-2 flex space-x-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <button class="p-2 bg-white rounded-full hover:bg-gray-100 transition" aria-label="Add to cart">
+                            <!-- cart icon -->
+                            <a href="../public/product.html">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-800" fill="none"
+                                    viewBox="0 0 24 24" stroke="currentColor">
+                                    <path d="M3 3h2l.4 2M7 13h10l4-8H5.4" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                    <circle cx="7" cy="21" r="1" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                    <circle cx="17" cy="21" r="1" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                </svg>
+                            </a>
+
+                        </button>
+                        <button
+                            onclick="openModal('https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?q=80&w=464&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')"
+                            class="p-2 bg-white rounded-full hover:bg-gray-100 transition" aria-label="Quick view">
+                            <!-- eye icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-800" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path d="M2.458 12C3.732 7.943 7.523 5 12 5
+               c4.478 0 8.268 2.943 9.542 7
+               -1.274 4.057-5.064 7-9.542 7
+               -4.477 0-8.268-2.943-9.542-7z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card Body -->
+                <div class="p-4 space-y-3">
+                    <a href="../public/product.html" class="font-bold font-[figtree]">Nike Low Athletic Shoe</a>
+                    <p class="text-black font-[hankengrotesk] font-semibold">#93,000.00</p>
+
+                    <!-- Size Buttons -->
+                    <div class="flex space-x-2">
+                        <button class="px-2 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 transition">
+                            M
+                        </button>
+                        <button class="px-2 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 transition">
+                            L
+                        </button>
+                        <button class="px-2 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 transition">
+                            XL
+                        </button>
+                    </div>
+
+                    <!-- Color Palette -->
+                    <div class="flex space-x-2">
+                        <span class="block h-4 w-4 bg-green-500 border rounded-sm"></span>
+                        <span class="block h-4 w-4 bg-pink-400 border rounded-sm"></span>
+                        <span class="block h-4 w-4 bg-blue-600 border rounded-sm"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bg-white rounded-lg overflow-hidden shadow group">
+                <!-- Image + Overlay + Icons -->
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1543508282-6319a3e2621f?q=80&w=415&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                        alt="Flowline Dresses" class="w-full h-64 object-cover" />
+
+                    <!-- Dark overlay on hover -->
+                    <div
+                        class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity">
+                    </div>
+
+                    <!-- Cart & Quick View icons in top-right -->
+                    <div
+                        class="absolute top-2 right-2 flex space-x-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <button class="p-2 bg-white rounded-full hover:bg-gray-100 transition" aria-label="Add to cart">
+                            <!-- cart icon -->
+                            <a href="../public/product.html">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-800" fill="none"
+                                    viewBox="0 0 24 24" stroke="currentColor">
+                                    <path d="M3 3h2l.4 2M7 13h10l4-8H5.4" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                    <circle cx="7" cy="21" r="1" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                    <circle cx="17" cy="21" r="1" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                </svg>
+                            </a>
+
+                        </button>
+                        <button
+                            onclick="openModal('https://images.unsplash.com/photo-1543508282-6319a3e2621f?q=80&w=415&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')"
+                            class="p-2 bg-white rounded-full hover:bg-gray-100 transition" aria-label="Quick view">
+                            <!-- eye icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-800" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path d="M2.458 12C3.732 7.943 7.523 5 12 5
+               c4.478 0 8.268 2.943 9.542 7
+               -1.274 4.057-5.064 7-9.542 7
+               -4.477 0-8.268-2.943-9.542-7z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card Body -->
+                <div class="p-4 space-y-3">
+                    <a href="../public/product.html" class="font-bold font-[figtree]">OFF WHITE X Nike Air Force 1</a>
+                    <p class="text-black font-[hankengrotesk] font-semibold">#121,000.00</p>
+
+                    <!-- Size Buttons -->
+                    <div class="flex space-x-2">
+                        <button class="px-2 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 transition">
+                            M
+                        </button>
+                        <button class="px-2 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 transition">
+                            L
+                        </button>
+                        <button class="px-2 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 transition">
+                            XL
+                        </button>
+                    </div>
+
+                    <!-- Color Palette -->
+                    <div class="flex space-x-2">
+                        <span class="block h-4 w-4 bg-black border rounded-sm"></span>
+                        <span class="block h-4 w-4 bg-red-600 border rounded-sm"></span>
+                        <span class="block h-4 w-4 bg-blue-600 border rounded-sm"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bg-white rounded-lg overflow-hidden shadow group">
+                <!-- Image + Overlay + Icons -->
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?q=80&w=812&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                        alt="Flowline Dresses" class="w-full h-64 object-cover" />
+
+                    <!-- Dark overlay on hover -->
+                    <div
+                        class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity">
+                    </div>
+
+                    <!-- Cart & Quick View icons in top-right -->
+                    <div
+                        class="absolute top-2 right-2 flex space-x-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <button class="p-2 bg-white rounded-full hover:bg-gray-100 transition" aria-label="Add to cart">
+                            <!-- cart icon -->
+                            <a href="../public/product.html">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-800" fill="none"
+                                    viewBox="0 0 24 24" stroke="currentColor">
+                                    <path d="M3 3h2l.4 2M7 13h10l4-8H5.4" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                    <circle cx="7" cy="21" r="1" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                    <circle cx="17" cy="21" r="1" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                </svg>
+                            </a>
+
+                        </button>
+                        <button
+                            onclick="openModal('https://images.unsplash.com/photo-1549298916-b41d501d3772?q=80&w=812&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')"
+                            class="p-2 bg-white rounded-full hover:bg-gray-100 transition" aria-label="Quick view">
+                            <!-- eye icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-800" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path d="M2.458 12C3.732 7.943 7.523 5 12 5
+               c4.478 0 8.268 2.943 9.542 7
+               -1.274 4.057-5.064 7-9.542 7
+               -4.477 0-8.268-2.943-9.542-7z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card Body -->
+                <div class="p-4 space-y-3">
+                    <a href="../public/product.html" class="font-bold font-[figtree]">Brown Nike sneaker</a>
+                    <p class="text-black font-[hankengrotesk] font-semibold">#82,000.00</p>
+
+                    <!-- Size Buttons -->
+                    <div class="flex space-x-2">
+                        <button class="px-2 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 transition">
+                            M
+                        </button>
+                        <button class="px-2 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 transition">
+                            L
+                        </button>
+                        <button class="px-2 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 transition">
+                            XL
+                        </button>
+                    </div>
+
+                    <!-- Color Palette -->
+                    <div class="flex space-x-2">
+                        <span class="block h-4 w-4 bg-green-500 border rounded-sm"></span>
+                        <span class="block h-4 w-4 bg-pink-400 border rounded-sm"></span>
+                        <span class="block h-4 w-4 bg-blue-600 border rounded-sm"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="bg-white rounded-lg overflow-hidden shadow group">
+                <!-- Image + Overlay + Icons -->
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?q=80&w=464&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                        alt="Flowline Dresses" class="w-full h-64 object-cover" />
+
+                    <!-- Dark overlay on hover -->
+                    <div
+                        class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity">
+                    </div>
+
+                    <!-- Cart & Quick View icons in top-right -->
+                    <div
+                        class="absolute top-2 right-2 flex space-x-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <button class="p-2 bg-white rounded-full hover:bg-gray-100 transition" aria-label="Add to cart">
+                            <!-- cart icon -->
+                            <a href="../public/product.html">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-800" fill="none"
+                                    viewBox="0 0 24 24" stroke="currentColor">
+                                    <path d="M3 3h2l.4 2M7 13h10l4-8H5.4" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                    <circle cx="7" cy="21" r="1" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                    <circle cx="17" cy="21" r="1" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                </svg>
+                            </a>
+
+                        </button>
+                        <button
+                            onclick="openModal('https://images.unsplash.com/photo-1560769629-975ec94e6a86?q=80&w=464&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')"
+                            class="p-2 bg-white rounded-full hover:bg-gray-100 transition" aria-label="Quick view">
+                            <!-- eye icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-800" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path d="M2.458 12C3.732 7.943 7.523 5 12 5
+               c4.478 0 8.268 2.943 9.542 7
+               -1.274 4.057-5.064 7-9.542 7
+               -4.477 0-8.268-2.943-9.542-7z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card Body -->
+                <div class="p-4 space-y-3">
+                    <a href="../public/product.html" class="font-bold font-[figtree]">Pair of white and orange athletic
+                        shoes</a>
+                    <p class="text-black font-[hankengrotesk] font-semibold">#93,000.00</p>
+
+                    <!-- Size Buttons -->
+                    <div class="flex space-x-2">
+                        <button class="px-2 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 transition">
+                            M
+                        </button>
+                        <button class="px-2 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 transition">
+                            L
+                        </button>
+                        <button class="px-2 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 transition">
+                            XL
+                        </button>
+                    </div>
+
+                    <!-- Color Palette -->
+                    <div class="flex space-x-2">
+                        <span class="block h-4 w-4 bg-green-500 border rounded-sm"></span>
+                        <span class="block h-4 w-4 bg-pink-400 border rounded-sm"></span>
+                        <span class="block h-4 w-4 bg-blue-600 border rounded-sm"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="bg-white rounded-lg overflow-hidden shadow group">
+                <!-- Image + Overlay + Icons -->
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1644426059269-36535c7c00fc?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                        alt="Flowline Dresses" class="w-full h-64 object-cover" />
+
+                    <!-- Dark overlay on hover -->
+                    <div
+                        class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity">
+                    </div>
+
+                    <!-- Cart & Quick View icons in top-right -->
+                    <div
+                        class="absolute top-2 right-2 flex space-x-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <button class="p-2 bg-white rounded-full hover:bg-gray-100 transition" aria-label="Add to cart">
+                            <!-- cart icon -->
+                            <a href="../public/product.html">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-800" fill="none"
+                                    viewBox="0 0 24 24" stroke="currentColor">
+                                    <path d="M3 3h2l.4 2M7 13h10l4-8H5.4" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                    <circle cx="7" cy="21" r="1" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                    <circle cx="17" cy="21" r="1" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                </svg>
+                            </a>
+
+                        </button>
+                        <button
+                            onclick="openModal('https://images.unsplash.com/photo-1644426059269-36535c7c00fc?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')"
+                            class="p-2 bg-white rounded-full hover:bg-gray-100 transition" aria-label="Quick view">
+                            <!-- eye icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-800" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path d="M2.458 12C3.732 7.943 7.523 5 12 5
+               c4.478 0 8.268 2.943 9.542 7
+               -1.274 4.057-5.064 7-9.542 7
+               -4.477 0-8.268-2.943-9.542-7z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card Body -->
+                <div class="p-4 space-y-3">
+                    <a href="../public/product.html" class="font-bold font-[figtree]">Pair Of white and grey Nike X Air
+                        Jordan shoe</a>
+                    <p class="text-black font-[hankengrotesk] font-semibold">#74,000.00</p>
+
+                    <!-- Size Buttons -->
+                    <div class="flex space-x-2">
+                        <button class="px-2 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 transition">
+                            M
+                        </button>
+                        <button class="px-2 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 transition">
+                            L
+                        </button>
+                        <button class="px-2 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 transition">
+                            XL
+                        </button>
+                    </div>
+
+                    <!-- Color Palette -->
+                    <div class="flex space-x-2">
+                        <span class="block h-4 w-4 bg-green-500 border rounded-sm"></span>
+                        <span class="block h-4 w-4 bg-pink-400 border rounded-sm"></span>
+                        <span class="block h-4 w-4 bg-blue-600 border rounded-sm"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="bg-white rounded-lg overflow-hidden shadow group">
+                <!-- Image + Overlay + Icons -->
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1745578865132-b7c28348a65a?q=80&w=580&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                        alt="Flowline Dresses" class="w-full h-64 object-cover" />
+
+                    <!-- Dark overlay on hover -->
+                    <div
+                        class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity">
+                    </div>
+
+                    <!-- Cart & Quick View icons in top-right -->
+                    <div
+                        class="absolute top-2 right-2 flex space-x-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <button class="p-2 bg-white rounded-full hover:bg-gray-100 transition" aria-label="Add to cart">
+                            <!-- cart icon -->
+                            <a href="../public/product.html">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-800" fill="none"
+                                    viewBox="0 0 24 24" stroke="currentColor">
+                                    <path d="M3 3h2l.4 2M7 13h10l4-8H5.4" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                    <circle cx="7" cy="21" r="1" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                    <circle cx="17" cy="21" r="1" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                </svg>
+                            </a>
+
+                        </button>
+                        <button
+                            onclick="openModal('https://images.unsplash.com/photo-1745578865132-b7c28348a65a?q=80&w=580&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')"
+                            class="p-2 bg-white rounded-full hover:bg-gray-100 transition" aria-label="Quick view">
+                            <!-- eye icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-800" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path d="M2.458 12C3.732 7.943 7.523 5 12 5
+               c4.478 0 8.268 2.943 9.542 7
+               -1.274 4.057-5.064 7-9.542 7
+               -4.477 0-8.268-2.943-9.542-7z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card Body -->
+                <div class="p-4 space-y-3">
+                    <a href="../public/product.html" class="font-bold font-[figtree]">Air Jordan 1 Sneakers</a>
+                    <p class="text-black font-[hankengrotesk] font-semibold">#102,000.00</p>
+
+                    <!-- Size Buttons -->
+                    <div class="flex space-x-2">
+                        <button class="px-2 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 transition">
+                            M
+                        </button>
+                        <button class="px-2 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 transition">
+                            L
+                        </button>
+                        <button class="px-2 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 transition">
+                            XL
+                        </button>
+                    </div>
+
+                    <!-- Color Palette -->
+                    <div class="flex space-x-2">
+                        <span class="block h-4 w-4 bg-green-500 border rounded-sm"></span>
+                        <span class="block h-4 w-4 bg-pink-400 border rounded-sm"></span>
+                        <span class="block h-4 w-4 bg-blue-600 border rounded-sm"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick View Modal -->
+    <div id="modal"
+        class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 pointer-events-none transition-opacity z-40">
+        <div class="bg-white rounded-lg overflow-hidden max-w-md w-full shadow-lg h-auto">
+            <button onclick="closeModal()" class="p-2 text-gray-600 hover:text-gray-800 float-right"><svg
+                    class="h-6 w-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                    <g id="SVGRepo_iconCarrier">
+                        <circle cx="12" cy="12" r="10" stroke="#000000" stroke-width="1.5"></circle>
+                        <path d="M14.5 9.50002L9.5 14.5M9.49998 9.5L14.5 14.5" stroke="#000000" stroke-width="1.5"
+                            stroke-linecap="round"></path>
+                    </g>
+                </svg></button>
+            <img id="modalImage" src="" alt="Quick View" class="w-full h-auto object-cover">
+        </div>
+    </div>
+
+    <!-- Our Categories -->
+
+    <section class="max-w-6xl mx-auto px-4 py-12">
+        <!-- Section Heading -->
+        <h2 class="text-3xl font-extrabold font-[figtree] text-center mb-2">Our Categories</h2>
+        <p class="text-center mx-auto mb-8 mt-2 text-gray-600 max-w-xl font-[hankengrotesk]">
+            Explore a wide range of styles, handpicked to suit every taste and need.
+        </p>
+
+        <!-- Responsive Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 gap-6">
+            <!-- Mens Wear -->
+            <div class="group overflow-hidden rounded-lg shadow-lg flex flex-col">
+
+                <!-- Image wrapper -->
+                <div class="overflow-hidden">
+                    <img src="../public/assets/images/M-NIKE+VOMERO+PLUS.jpg" alt="Mens Wear"
+                        class="w-full h-64 object-cover transform transition-transform duration-300 group-hover:scale-105" />
+                </div>
+
+                <div class="bg-white p-4 text-center">
+                    <span class="font-semibold text-gray-900 font-[figtree]">Mens Wear</span>
+                    <a href="#" class="block mt-2 text-red-600 font-medium font-[hankengrotesk]">Shop Now</a>
+                </div>
+            </div>
+
+            <!-- Womens Wear -->
+            <div class="group overflow-hidden rounded-lg shadow-lg flex flex-col">
+
+                <!-- Image wrapper -->
+                <div class="overflow-hidden">
+                    <img src="../public/assets/images/W+NIKE+PEGASUS+PREMIUM.jpg" alt="Womens Wear"
+                        class="w-full h-64 object-cover transform transition-transform duration-300 group-hover:scale-105" />
+                </div>
+
+                <div class="bg-white p-4 text-center">
+                    <span class="font-semibold text-gray-900 font-[figtree]">Womens Wear</span>
+                    <a href="#" class="block mt-2 text-red-600 font-medium font-[hankengrotesk]">Shop Now</a>
+                </div>
+            </div>
+
+            <!-- Kids Wear -->
+            <div class="group overflow-hidden rounded-lg shadow-lg flex flex-col">
+
+                <!-- Image wrapper -->
+                <div class="overflow-hidden">
+                    <img src="../public/assets/images/K-AVA+ROVER+(GS).jpg" alt="Kids Wear"
+                        class="w-full h-64 object-cover transform transition-transform duration-300 group-hover:scale-105" />
+                </div>
+
+                <div class="bg-white p-4 text-center">
+                    <span class="font-semibold text-gray-900 font-[figtree]">Kids Wears</span>
+                    <a href="#" class="block mt-2 text-red-600 font-medium font-[hankengrotesk]">Shop Now</a>
+                </div>
+            </div>
+
+            <!-- Accessories -->
+            <div class="group overflow-hidden rounded-lg shadow-lg flex flex-col">
+
+                <!-- Image wrapper -->
+                <div class="overflow-hidden">
+                    <img src="../public/assets/images/ACC-NIKE+HAYWARD+PATROL+CROSSBODY.jpg" alt="Accessories"
+                        class="w-full h-64 object-cover transform transition-transform duration-300 group-hover:scale-105" />
+                </div>
+
+                <div class="bg-white p-4 text-center">
+                    <span class="font-semibold text-gray-900 font-[figtree]">Accessories</span>
+                    <a href="#" class="block mt-2 text-red-600 font-medium font-[hankengrotesk]">Shop Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Sellers -->
+    <section class="max-w-6xl mx-auto px-4 py-12">
+        <h2 class="text-3xl font-extrabold font-[figtree] text-center mb-2">Best Sellers</h2>
+        <p class="text-center mx-auto mb-8 mt-2 text-gray-600 max-w-xl font-[hankengrotesk]">
+            Explore a wide range of styles, handpicked to suit every taste and need.
+        </p>
+
+        <!-- Product Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Card 1 -->
+            <!-- Single Product Card -->
+            <div class="bg-white rounded-lg overflow-hidden shadow group">
+                <!-- Image + Overlay + Icons -->
+                <div class="relative">
+                    <img src="../public/assets/images/M-NIKE+SHOX+R4.jpg" alt="Flowline Dresses"
+                        class="w-full h-64 object-cover" />
+
+                    <!-- Dark overlay on hover -->
+                    <div
+                        class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity">
+                    </div>
+
+                    <!-- Cart & Quick View icons in top-right -->
+                    <div
+                        class="absolute top-2 right-2 flex space-x-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <button class="p-2 bg-white rounded-full hover:bg-gray-100 transition" aria-label="Add to cart">
+                            <!-- cart icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-800" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path d="M3 3h2l.4 2M7 13h10l4-8H5.4" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <circle cx="7" cy="21" r="1" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <circle cx="17" cy="21" r="1" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                        <button onclick="openModal('../public/assets/images/M-NIKE+SHOX+R4.jpg')"
+                            class="p-2 bg-white rounded-full hover:bg-gray-100 transition" aria-label="Quick view">
+                            <!-- eye icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-800" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path d="M2.458 12C3.732 7.943 7.523 5 12 5
+               c4.478 0 8.268 2.943 9.542 7
+               -1.274 4.057-5.064 7-9.542 7
+               -4.477 0-8.268-2.943-9.542-7z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card Body -->
+                <div class="p-4 space-y-3">
+                    <h3 class="font-bold font-[figtree]">Nike Shox R4</h3>
+                    <button class="px-2 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 transition">
+                        MEN
+                    </button>
+                    <p class="text-black font-[hankengrotesk] font-semibold">#280,000.00</p>
+
+                    <!-- Size Buttons -->
+                    <div class="flex space-x-2">
+                        <button class="px-2 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 transition">
+                            M
+                        </button>
+                        <button class="px-2 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 transition">
+                            L
+                        </button>
+                        <button class="px-2 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 transition">
+                            XL
+                        </button>
+                    </div>
+
+                    <!-- Color Palette -->
+                    <div class="flex space-x-2">
+                        <span class="block h-4 w-4 bg-black border rounded-sm"></span>
+                        <span class="block h-4 w-4 bg-gray-300 border rounded-sm"></span>
+                        <span class="block h-4 w-4 bg-orange-600 border rounded-sm"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bg-white rounded-lg overflow-hidden shadow group">
+                <!-- Image + Overlay + Icons -->
+                <div class="relative">
+                    <img src="../public/assets/images/W-MNS+AIR+FORCE+1+07+LX.jpg" alt="Flowline Dresses"
+                        class="w-full h-64 object-cover" />
+
+                    <!-- Dark overlay on hover -->
+                    <div
+                        class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity">
+                    </div>
+
+                    <!-- Cart & Quick View icons in top-right -->
+                    <div
+                        class="absolute top-2 right-2 flex space-x-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <button class="p-2 bg-white rounded-full hover:bg-gray-100 transition" aria-label="Add to cart">
+                            <!-- cart icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-800" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path d="M3 3h2l.4 2M7 13h10l4-8H5.4" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <circle cx="7" cy="21" r="1" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <circle cx="17" cy="21" r="1" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                        <button onclick="openModal('../public/assets/images/W-MNS+AIR+FORCE+1+07+LX.jpg')"
+                            class="p-2 bg-white rounded-full hover:bg-gray-100 transition" aria-label="Quick view">
+                            <!-- eye icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-800" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path d="M2.458 12C3.732 7.943 7.523 5 12 5
+               c4.478 0 8.268 2.943 9.542 7
+               -1.274 4.057-5.064 7-9.542 7
+               -4.477 0-8.268-2.943-9.542-7z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card Body -->
+                <div class="p-4 space-y-3">
+                    <h3 class="font-bold font-[figtree]">MNS Air Force 107 LX</h3>
+                    <button class="px-2 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 transition">
+                        WOMEN
+                    </button>
+                    <p class="text-black font-[hankengrotesk] font-semibold">#245,000.00</p>
+
+                    <!-- Size Buttons -->
+                    <div class="flex space-x-2">
+                        <button class="px-2 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 transition">
+                            M
+                        </button>
+                        <button class="px-2 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 transition">
+                            L
+                        </button>
+                        <button class="px-2 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 transition">
+                            XL
+                        </button>
+                    </div>
+
+                    <!-- Color Palette -->
+                    <div class="flex space-x-2">
+                        <span class="block h-4 w-4 bg-black border rounded-sm"></span>
+                        <span class="block h-4 w-4 bg-gray-300 border rounded-sm"></span>
+                        <!-- <span class="block h-4 w-4 bg-blue-600 border rounded-sm"></span> -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bg-white rounded-lg overflow-hidden shadow group">
+                <!-- Image + Overlay + Icons -->
+                <div class="relative">
+                    <img src="../public/assets/images/KIDS- NIKE+AIR+MAX+270+(GS).jpg" alt="Flowline Dresses"
+                        class="w-full h-64 object-cover" />
+
+                    <!-- Dark overlay on hover -->
+                    <div
+                        class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity">
+                    </div>
+
+                    <!-- Cart & Quick View icons in top-right -->
+                    <div
+                        class="absolute top-2 right-2 flex space-x-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <button class="p-2 bg-white rounded-full hover:bg-gray-100 transition" aria-label="Add to cart">
+                            <!-- cart icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-800" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path d="M3 3h2l.4 2M7 13h10l4-8H5.4" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <circle cx="7" cy="21" r="1" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <circle cx="17" cy="21" r="1" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                        <button onclick="openModal('../public/assets/images/KIDS- NIKE+AIR+MAX+270+(GS).jpg')"
+                            class="p-2 bg-white rounded-full hover:bg-gray-100 transition" aria-label="Quick view">
+                            <!-- eye icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-800" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path d="M2.458 12C3.732 7.943 7.523 5 12 5
+               c4.478 0 8.268 2.943 9.542 7
+               -1.274 4.057-5.064 7-9.542 7
+               -4.477 0-8.268-2.943-9.542-7z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card Body -->
+                <div class="p-4 space-y-3">
+                    <h3 class="font-bold font-[figtree]">Nike Air Max 270 GS</h3>
+                    <button class="px-2 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 transition">
+                        MEN
+                    </button>
+                    <p class="text-black font-[hankengrotesk] font-semibold">#184,000.00</p>
+
+                    <!-- Size Buttons -->
+                    <div class="flex space-x-2">
+                        <button class="px-2 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 transition">
+                            M
+                        </button>
+                        <button class="px-2 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 transition">
+                            L
+                        </button>
+                        <button class="px-2 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 transition">
+                            XL
+                        </button>
+                    </div>
+
+                    <!-- Color Palette -->
+                    <div class="flex space-x-2">
+                        <span class="block h-4 w-4 bg-green-500 border rounded-sm"></span>
+                        <span class="block h-4 w-4 bg-pink-400 border rounded-sm"></span>
+                        <span class="block h-4 w-4 bg-blue-600 border rounded-sm"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Exclusive Item -->
+    <!-- Desktop / Laptop and above -->
+    <div class="hidden lg:flex relative w-full min-h-screen">
+        <!-- Left: 70% image -->
+        <div class="w-[75%]">
+            <img src="https://plus.unsplash.com/premium_photo-1664304692155-192755bd1a75?q=80&w=773&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                alt="Graffiti background with model" class="object-cover w-full h-full" />
+        </div>
+
+        <!-- Right: 30% blank white -->
+        <div class="w-[25%] bg-red-200"></div>
+
+        <!-- Overlay card at the 50% split -->
+        <div class="absolute left-1/2 top-1/2 transform -translate-x-1/5 -translate-y-1/2
+           bg-white p-8 shadow-lg rounded-lg max-w-sm w-full">
+            <h2 class="text-2xl font-semibold mb-4 font-[figtree]">The Exclusive Shoes - Starting at just $85</h2>
+            <p class="text-gray-700 mb-6 font-[figtree]">Glide through every day in shoes engineered for bliss and
+                boldness. Our best-selling sneakers cradle your feet in cloud and soft cushioning, flex with every
+                stride, and turn heads wherever you go. Limited stock, step into your pair now!
+            </p>
+            <a href="#" class="flex mx-auto justify-center items-center 
+         bg-red-600 text-white py-2 px-6 rounded 
+         transition duration-300 hover:bg-red-700 
+         font-[figtree] uppercase">
+                Grab Your Dream Sneakers
+            </a>
+        </div>
+    </div>
+
+    <!-- Tablet and below -->
+    <div class="lg:hidden flex justify-center px-4 py-12 bg-red-200">
+        <div class="bg-white p-6 shadow-lg rounded-lg max-w-sm w-full">
+            <h2 class="text-2xl font-semibold mb-4 font-[figtree]">The Exclusive Shoes - Starting at just $85</h2>
+            <p class="text-gray-700 mb-6 font-[figtree]">Glide through every day in shoes engineered for bliss and
+                boldness. Our best-selling sneakers cradle your feet in cloud and soft cushioning, flex with every
+                stride, and turn heads wherever you go. Limited stock, step into your pair now!
+            </p>
+            <a href="#" class="flex mx-auto justify-center items-center 
+         bg-red-600 text-white py-2 px-6 rounded-full 
+         transition duration-300 hover:bg-red-700 
+         font-[figtree] uppercase">
+                Grab Your Dream Sneakers
+            </a>
+        </div>
+    </div>
+
+    <!-- Promotional Section -->
+    <section class="relative w-full h-[70vh] md:h-screen bg-cover bg-center"
+        style="background-image: url('https://static.nike.com/a/images/f_auto/dpr_0.9,cs_srgb/h_2200,c_limit/877cc33b-54e4-498d-b5fe-7f61b6dceace/women-s-shoes-clothing-accessories.jpg');">
+        <!-- Dark overlay for contrast -->
+        <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+
+        <!-- Content -->
+        <div
+            class="relative z-10 flex flex-col items-center justify-center h-full px-4 md:px-8 text-center text-white space-y-6">
+            <!-- Headline -->
+            <h1 class="text-3xl md:text-5xl font-bold uppercase font-[figtree]">
+                Hurry Up! Get Up to 50% Off
+            </h1>
+
+            <!-- Sub-headline -->
+            <p class="text-lg md:text-2xl max-w-lg font-[figtree]">
+                Slay summer with sun-ready styles at can't miss prices.
+            </p>
+
+            <!-- Countdown Timer -->
+            <div id="countdown"
+                class="flex flex-wrap justify-center items-center space-x-2 text-lg md:text-2xl font-semibold">
+                <span
+                    class="px-2 py-1 border border-gray-300 rounded text-sm sm:text-lg hover:bg-gray-100 transition font-[figtree]"><span
+                        id="days">00</span>
+                    DAY</span>
+                <span>|</span>
+                <span
+                    class="px-2 py-1 border border-gray-300 rounded text-sm sm:text-lg hover:bg-gray-100 transition font-[figtree]"><span
+                        id="hours">00</span> HOURS</span>
+                <span>|</span>
+                <span
+                    class="px-2 py-1 border border-gray-300 rounded text-sm sm:text-lg hover:bg-gray-100 transition font-[figtree]"><span
+                        id="minutes">00</span> MINS</span>
+                <span>|</span>
+                <span
+                    class="px-2 py-1 border border-gray-300 rounded text-sm sm:text-lg hover:bg-gray-100 transition font-[figtree]"><span
+                        id="seconds">00</span> SEC</span>
+            </div>
+
+            <!-- CTA Button -->
+            <a href="#" class="inline-flex mx-auto justify-center items-center
+             bg-red-600 text-white uppercase font-[figtree]
+             py-3 px-8 rounded-full transition duration-300
+             hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500">
+                Shop The Summer Sale
+            </a>
+        </div>
+    </section>
+
+    <!-- What Our Shopper Says -->
+    <section class="bg-gray-50 py-12 px-4 md:px-8">
+        <div class="max-w-6xl mx-auto text-center mb-8">
+            <h2 class="text-3xl font-semibold text-gray-900 font-[figtree]">What Our Shoppers Say</h2>
+            <p class="text-center mx-auto mb-8 mt-2 text-gray-600 max-w-xl font-[hankengrotesk]">Store that nails
+                fashion and comfort.</p>
+        </div>
+        <div class="grid gap-6 sm:grid-cols-1 md:grid-cols-3">
+            <!-- Card 1 -->
+            <div class="bg-pink-50 p-6 rounded-lg shadow transition-transform duration-300 hover:scale-105">
+                <div class="text-pink-400 mb-4"><svg class="h-5 w-5" fill="#f472b6" viewBox="0 0 32 32" id="icon"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                        <g id="SVGRepo_iconCarrier">
+                            <defs>
+                                <style>
+                                    .cls-1 {
+                                        fill: none;
+                                    }
+                                </style>
+                            </defs>
+                            <title>quotes</title>
+                            <path
+                                d="M12,15H6.11A9,9,0,0,1,10,8.86l1.79-1.2L10.69,6,8.9,7.2A11,11,0,0,0,4,16.35V23a2,2,0,0,0,2,2h6a2,2,0,0,0,2-2V17A2,2,0,0,0,12,15Z">
+                            </path>
+                            <path
+                                d="M26,15H20.11A9,9,0,0,1,24,8.86l1.79-1.2L24.7,6,22.9,7.2A11,11,0,0,0,18,16.35V23a2,2,0,0,0,2,2h6a2,2,0,0,0,2-2V17A2,2,0,0,0,26,15Z">
+                            </path>
+                            <rect id="_Transparent_Rectangle_" data-name="&lt;Transparent Rectangle&gt;" class="cls-1"
+                                width="32" height="32"></rect>
+                        </g>
+                    </svg></div>
+                <p class="text-gray-800 mb-6">
+                    I was skeptical about buying sneakers online until I found <span class="font-bold">Luxera</span>.
+                    They fit like a glove, cushion every step, and look
+                    even better in person. I've never received so much praise by far!
+                </p>
+                <div class="flex flex-row items-center space-x-4">
+                    <img src="https://plus.unsplash.com/premium_photo-1664540415307-1b58b17b2e73?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                        alt="Jessica M. profile" class="w-16 h-16 rounded-full mb-2 object-cover" />
+                    <div class="flex flex-col items-start justify-start">
+                        <span class="font-semibold text-gray-900 text-lg font-[figtree]">Jessica M. San Diego</span>
+                        <span class="font-normal text-gray-600 text-base font-[figtree]">Fitness Trainer</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bg-pink-50 p-6 rounded-lg shadow transition-transform duration-300 hover:scale-105">
+                <div class="text-pink-400 mb-4">
+                    <svg class="h-5 w-5" fill="#f472b6" viewBox="0 0 32 32" id="icon"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                        <g id="SVGRepo_iconCarrier">
+                            <defs>
+                                <style>
+                                    .cls-1 {
+                                        fill: none;
+                                    }
+                                </style>
+                            </defs>
+                            <title>quotes</title>
+                            <path
+                                d="M12,15H6.11A9,9,0,0,1,10,8.86l1.79-1.2L10.69,6,8.9,7.2A11,11,0,0,0,4,16.35V23a2,2,0,0,0,2,2h6a2,2,0,0,0,2-2V17A2,2,0,0,0,12,15Z">
+                            </path>
+                            <path
+                                d="M26,15H20.11A9,9,0,0,1,24,8.86l1.79-1.2L24.7,6,22.9,7.2A11,11,0,0,0,18,16.35V23a2,2,0,0,0,2,2h6a2,2,0,0,0,2-2V17A2,2,0,0,0,26,15Z">
+                            </path>
+                            <rect id="_Transparent_Rectangle_" data-name="&lt;Transparent Rectangle&gt;" class="cls-1"
+                                width="32" height="32"></rect>
+                        </g>
+                    </svg>
+                </div>
+                <p class="text-gray-800 mb-6">
+                    These sneakers have been my go-to for both weekend adventures and busy workdays. The breathable knit
+                    upper keeps my feet cool, while the supportive sole absorbs impact perfectly. I can't imagine
+                    wearing anything else!
+                </p>
+                <div class="flex flex-row items-center space-x-4">
+                    <img src="https://plus.unsplash.com/premium_photo-1690086519096-0594592709d3?q=80&w=871&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                        alt="Darren L. profile" class="w-16 h-16 rounded-full mb-2 object-cover" />
+                    <div class="flex flex-col items-start justify-start">
+                        <span class="font-semibold text-gray-900 text-lg font-[figtree]">Darren L. Samantha</span>
+                        <span class="font-normal text-gray-600 text-base font-[figtree]">Street Dancer</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bg-pink-50 p-6 rounded-lg shadow transition-transform duration-300 hover:scale-105">
+                <div class="text-pink-400 mb-4">
+                    <svg class="h-5 w-5" fill="#f472b6" viewBox="0 0 32 32" id="icon"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                        <g id="SVGRepo_iconCarrier">
+                            <defs>
+                                <style>
+                                    .cls-1 {
+                                        fill: none;
+                                    }
+                                </style>
+                            </defs>
+                            <title>quotes</title>
+                            <path
+                                d="M12,15H6.11A9,9,0,0,1,10,8.86l1.79-1.2L10.69,6,8.9,7.2A11,11,0,0,0,4,16.35V23a2,2,0,0,0,2,2h6a2,2,0,0,0,2-2V17A2,2,0,0,0,12,15Z">
+                            </path>
+                            <path
+                                d="M26,15H20.11A9,9,0,0,1,24,8.86l1.79-1.2L24.7,6,22.9,7.2A11,11,0,0,0,18,16.35V23a2,2,0,0,0,2,2h6a2,2,0,0,0,2-2V17A2,2,0,0,0,26,15Z">
+                            </path>
+                            <rect id="_Transparent_Rectangle_" data-name="&lt;Transparent Rectangle&gt;" class="cls-1"
+                                width="32" height="32"></rect>
+                        </g>
+                    </svg>
+                </div>
+                <p class="text-gray-800 mb-6 text-base font-[figtree]">
+                    Shopping for myself and my daughter usually means bouncing between stores, but <span
+                        class="font-bold">Luxera</span> makes it easy.
+                    I loved the quality of the dresses I ordered, and my daughter adored her Mini Luxera pieces.
+                    Stylish, comfortable and fun, we're both fans for life.
+                </p>
+                <div class="flex flex-row items-center space-x-4">
+                    <img src="https://images.unsplash.com/photo-1618298363483-e31a31f1a1e2?q=80&w=464&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                        alt="Michelle T. profile" class="w-16 h-16 rounded-full mb-2 object-cover" />
+                    <div class="flex flex-col items-start justify-start">
+                        <span class="font-semibold text-gray-900 text-lg font-[figtree]">Michelle T. Chicago</span>
+                        <span class="font-normal text-gray-600 text-base font-[figtree]">Loving Mum</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="bg-pink-50 py-12 px-4 md:px-8 my-10">
+        <div class="max-w-6xl mx-auto text-center mb-8">
+            <h2 class="text-3xl font-semibold text-gray-900 font-[figtree]">How It Works</h2>
+            <p class="text-center mx-auto mb-8 mt-2 text-gray-600 max-w-xl font-[hankengrotesk]">Just Pick, Pack and
+                Ship</p>
+        </div>
+
+        <div class="grid gap-10 md:grid-cols-3">
+            <!-- Step 1 -->
+            <div class="bg-white p-6 rounded-lg shadow text-start justify-start">
+                <!-- <div class="flex justify-center mb-4"> -->
+                <div class="flex flex-row text-white p-4 rounded-full gap-2 mx-auto space-x-4">
+                    <!-- Shopping Bag Icon -->
+                    <svg class="h-16 w-16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                        stroke="#dC2626">
+                        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                        <g id="SVGRepo_iconCarrier">
+                            <path
+                                d="M16.5276 2H7.47201C6.26919 2 5.66778 2 5.18448 2.2987C4.70117 2.5974 4.43221 3.13531 3.8943 4.21114L2.49068 7.75929C2.16639 8.57905 1.88266 9.54525 2.42854 10.2375C2.79476 10.7019 3.36244 11 3.99978 11C5.10435 11 5.99978 10.1046 5.99978 9C5.99978 10.1046 6.89522 11 7.99978 11C9.10435 11 9.99978 10.1046 9.99978 9C9.99978 10.1046 10.8952 11 11.9998 11C13.1044 11 13.9998 10.1046 13.9998 9C13.9998 10.1046 14.8952 11 15.9998 11C17.1044 11 17.9998 10.1046 17.9998 9C17.9998 10.1046 18.8952 11 19.9998 11C20.6371 11 21.2048 10.7019 21.5711 10.2375C22.117 9.54525 21.8333 8.57905 21.509 7.75929L20.1054 4.21114C19.5674 3.13531 19.2985 2.5974 18.8152 2.2987C18.3319 2 17.7305 2 16.5276 2Z"
+                                fill="#DC2626"></path>
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M20 21.25H22C22.4142 21.25 22.75 21.5858 22.75 22C22.75 22.4142 22.4142 22.75 22 22.75H2C1.58579 22.75 1.25 22.4142 1.25 22C1.25 21.5858 1.58579 21.25 2 21.25H4L4 12.5C4.74363 12.5 5.43309 12.2681 6 11.8727C6.56692 12.2681 7.25638 12.5 8 12.5C8.74363 12.5 9.43309 12.2681 10 11.8727C10.5669 12.2681 11.2564 12.5 12 12.5C12.7436 12.5 13.4331 12.2681 14 11.8727C14.5669 12.2681 15.2564 12.5 16 12.5C16.7436 12.5 17.4331 12.2681 18 11.8727C18.5669 12.2681 19.2564 12.5 20 12.5L20 21.25ZM9.5 21.25H14.5V18.5C14.5 17.5654 14.5 17.0981 14.299 16.75C14.1674 16.522 13.978 16.3326 13.75 16.2009C13.4019 16 12.9346 16 12 16C11.0654 16 10.5981 16 10.25 16.2009C10.022 16.3326 9.83261 16.522 9.70096 16.75C9.5 17.0981 9.5 17.5654 9.5 18.5V21.25Z"
+                                fill="#DC2626"></path>
+                        </g>
+                    </svg>
+                    <div class="items-start justify-start">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2 items-start font-[figtree]">Shop Styles</h3>
+                        <p class="text-gray-600 items-start font-[hankengrotesk]">
+                            Browse our curated collections for Men, Women, Kids & Accessories.
+                        </p>
+                    </div>
+                </div>
+                <!-- </div> -->
+
+
+            </div>
+
+            <!-- Step 2 -->
+            <div class="bg-white p-6 rounded-lg shadow text-start justify-start">
+                <!-- <div class="flex justify-center mb-4"> -->
+                <div class="flex flex-row text-white p-4 rounded-full gap-2 mx-auto space-x-4">
+                    <!-- Shopping Bag Icon -->
+                    <svg class="h-16 w-16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"
+                        stroke="#DC2626" stroke-width="0.00016">
+                        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                        <g id="SVGRepo_iconCarrier">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M8 16C12.4183 16 16 12.4183 16 8C16 3.58172 12.4183 0 8 0C3.58172 0 0 3.58172 0 8C0 12.4183 3.58172 16 8 16ZM7 3V8.41421L10.2929 11.7071L11.7071 10.2929L9 7.58579V3H7Z"
+                                fill="#DC2626"></path>
+                        </g>
+                    </svg>
+                    <div class="items-start justify-start">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2 items-start font-[figtree]">Pick Your Fit
+                        </h3>
+                        <p class="text-gray-600 items-start font-[hankengrotesk]">
+                            Find your perfect size with our detailed fit guides and style notes for every piece.
+                        </p>
+                    </div>
+                </div>
+                <!-- </div> -->
+
+
+            </div>
+
+            <!-- Step 3 -->
+            <div class="bg-white p-6 rounded-lg shadow text-start justify-start">
+                <!-- <div class="flex justify-center mb-4"> -->
+                <div class="flex flex-row text-white p-4 rounded-full gap-2 mx-auto space-x-4">
+                    <!-- Shopping Bag Icon -->
+                    <svg class="h-16 w-16" fill="#dc2626" height="200px" width="200px" version="1.1" id="Capa_1"
+                        xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                        viewBox="0 0 236.764 236.764" xml:space="preserve">
+                        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                        <g id="SVGRepo_iconCarrier">
+                            <g>
+                                <path
+                                    d="M110.035,151.039c0.399,3.858,3.655,6.73,7.451,6.73c0.258,0,0.518-0.013,0.78-0.04c4.12-0.426,7.115-4.111,6.689-8.231 l-3.458-33.468c-0.426-4.121-4.11-7.114-8.231-6.689c-4.12,0.426-7.115,4.111-6.689,8.231L110.035,151.039z">
+                                </path>
+                                <path
+                                    d="M156.971,157.729c0.262,0.027,0.522,0.04,0.78,0.04c3.795,0,7.052-2.872,7.451-6.73l3.458-33.468 c0.426-4.121-2.569-7.806-6.689-8.231c-4.121-0.419-7.806,2.569-8.231,6.689l-3.458,33.468 C149.855,153.618,152.85,157.303,156.971,157.729z">
+                                </path>
+                                <path
+                                    d="M98.898,190.329c-12.801,0-23.215,10.414-23.215,23.215c0,12.804,10.414,23.221,23.215,23.221 c12.801,0,23.216-10.417,23.216-23.221C122.114,200.743,111.699,190.329,98.898,190.329z M98.898,221.764 c-4.53,0-8.215-3.688-8.215-8.221c0-4.53,3.685-8.215,8.215-8.215c4.53,0,8.216,3.685,8.216,8.215 C107.114,218.076,103.428,221.764,98.898,221.764z">
+                                </path>
+                                <path
+                                    d="M176.339,190.329c-12.801,0-23.216,10.414-23.216,23.215c0,12.804,10.415,23.221,23.216,23.221 c12.802,0,23.218-10.417,23.218-23.221C199.557,200.743,189.141,190.329,176.339,190.329z M176.339,221.764 c-4.53,0-8.216-3.688-8.216-8.221c0-4.53,3.686-8.215,8.216-8.215c4.531,0,8.218,3.685,8.218,8.215 C184.557,218.076,180.87,221.764,176.339,221.764z">
+                                </path>
+                                <path
+                                    d="M221.201,84.322c-1.42-1.837-3.611-2.913-5.933-2.913H65.773l-6.277-24.141c-0.86-3.305-3.844-5.612-7.259-5.612h-30.74 c-4.142,0-7.5,3.358-7.5,7.5s3.358,7.5,7.5,7.5h24.941l6.221,23.922c0.034,0.15,0.073,0.299,0.116,0.446l23.15,89.022 c0.86,3.305,3.844,5.612,7.259,5.612h108.874c3.415,0,6.399-2.307,7.259-5.612l23.211-89.25 C223.111,88.55,222.621,86.158,221.201,84.322z M186.258,170.659H88.982l-19.309-74.25h135.894L186.258,170.659z">
+                                </path>
+                                <path
+                                    d="M106.603,39.269l43.925,0.002L139.06,50.74c-2.929,2.929-2.929,7.678,0,10.606c1.464,1.464,3.384,2.197,5.303,2.197 c1.919,0,3.839-0.732,5.303-2.197l24.263-24.263c2.929-2.929,2.929-7.678,0-10.606l-24.28-24.28c-2.929-2.929-7.678-2.929-10.607,0 c-2.929,2.929-2.929,7.678,0,10.607l11.468,11.468l-43.907-0.002h0c-4.142,0-7.5,3.358-7.5,7.5 C99.104,35.911,102.461,39.269,106.603,39.269z">
+                                </path>
+                            </g>
+                        </g>
+                    </svg>
+                    <div class="items-start justify-start">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2 items-start font-[figtree]">Checkout Fast
+                        </h3>
+                        <p class="text-gray-600 items-start font-[hankengrotesk]">
+                            Enjoy a quick and secure checkout experience with flexible payment options.
+                        </p>
+                    </div>
+                </div>
+                <!-- </div> -->
+
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Promotions -->
+    <section class="bg-white py-12 px-4 md:px-8">
+
+        <!-- Promo & Email Signup -->
+        <div class="max-w-3xl mx-auto text-center mb-12">
+            <h2 class="text-2xl sm:text-3xl font-semibold text-gray-900 font-[figtree]">
+                Get 10% Off on Your First Order
+            </h2>
+            <p class="text-center mx-auto mb-8 mt-2 text-gray-600 max-w-xl font-[hankengrotesk]">
+                Plus exclusive access to product drops, style tips, and insider deals.
+            </p>
+            <form class="flex flex-col sm:flex-row justify-center gap-2">
+                <input type="email" placeholder="Enter your email" required
+                    class="w-full sm:w-auto flex-1 px-2 py-2 sm:py-0 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-red-500 font-[figtree]" />
+                <button type="submit"
+                    class="bg-red-600 text-white px-6 py-3 rounded transition hover:bg-red-700 duration-300 font-[hankengrotesk]">
+                    SUBSCRIBE
+                </button>
+            </form>
+        </div>
+
+        <!-- Image Cards Grid -->
+        <div class="max-w-6xl mx-auto grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+            <!-- Card 1 -->
+            <div class="overflow-hidden rounded-lg shadow-lg transition-transform duration-300 hover:scale-105">
+                <img src="https://plus.unsplash.com/premium_photo-1684820878202-52781d8e0ea9?q=80&w=871&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                    alt="Model 1" class="w-full h-64 object-cover" />
+            </div>
+            <!-- Card 2 -->
+            <div class="overflow-hidden rounded-lg shadow-lg transition-transform duration-300 hover:scale-105">
+                <img src="https://images.unsplash.com/photo-1535131749006-b7f58c99034b?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                    alt="Model 2" class="w-full h-64 object-cover" />
+            </div>
+            <!-- Card 3 -->
+            <div class="overflow-hidden rounded-lg shadow-lg transition-transform duration-300 hover:scale-105">
+                <img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?q=80&w=869&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                    alt="Model 3" class="w-full h-64 object-cover" />
+            </div>
+            <!-- Card 4 -->
+            <div class="overflow-hidden rounded-lg shadow-lg transition-transform duration-300 hover:scale-105">
+                <img src="https://images.unsplash.com/photo-1547347298-4074fc3086f0?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                    alt="Model 4" class="w-full h-64 object-cover" />
+            </div>
+        </div>
+
+        <!-- Social Icons -->
+        <div class="flex flex-row items-center justify-center mt-10 space-x-6">
+            <a href="https://www.instagram.com/a.adedotun27/" class="text-gray-500 hover:text-gray-900">
+                <!-- Instagram Icon -->
+                <svg class="h-6 w-6" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                    <g id="SVGRepo_iconCarrier">
+                        <rect x="2" y="2" width="28" height="28" rx="6" fill="url(#paint0_radial_87_7153)"></rect>
+                        <rect x="2" y="2" width="28" height="28" rx="6" fill="url(#paint1_radial_87_7153)"></rect>
+                        <rect x="2" y="2" width="28" height="28" rx="6" fill="url(#paint2_radial_87_7153)"></rect>
+                        <path
+                            d="M23 10.5C23 11.3284 22.3284 12 21.5 12C20.6716 12 20 11.3284 20 10.5C20 9.67157 20.6716 9 21.5 9C22.3284 9 23 9.67157 23 10.5Z"
+                            fill="white"></path>
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M16 21C18.7614 21 21 18.7614 21 16C21 13.2386 18.7614 11 16 11C13.2386 11 11 13.2386 11 16C11 18.7614 13.2386 21 16 21ZM16 19C17.6569 19 19 17.6569 19 16C19 14.3431 17.6569 13 16 13C14.3431 13 13 14.3431 13 16C13 17.6569 14.3431 19 16 19Z"
+                            fill="white"></path>
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M6 15.6C6 12.2397 6 10.5595 6.65396 9.27606C7.2292 8.14708 8.14708 7.2292 9.27606 6.65396C10.5595 6 12.2397 6 15.6 6H16.4C19.7603 6 21.4405 6 22.7239 6.65396C23.8529 7.2292 24.7708 8.14708 25.346 9.27606C26 10.5595 26 12.2397 26 15.6V16.4C26 19.7603 26 21.4405 25.346 22.7239C24.7708 23.8529 23.8529 24.7708 22.7239 25.346C21.4405 26 19.7603 26 16.4 26H15.6C12.2397 26 10.5595 26 9.27606 25.346C8.14708 24.7708 7.2292 23.8529 6.65396 22.7239C6 21.4405 6 19.7603 6 16.4V15.6ZM15.6 8H16.4C18.1132 8 19.2777 8.00156 20.1779 8.0751C21.0548 8.14674 21.5032 8.27659 21.816 8.43597C22.5686 8.81947 23.1805 9.43139 23.564 10.184C23.7234 10.4968 23.8533 10.9452 23.9249 11.8221C23.9984 12.7223 24 13.8868 24 15.6V16.4C24 18.1132 23.9984 19.2777 23.9249 20.1779C23.8533 21.0548 23.7234 21.5032 23.564 21.816C23.1805 22.5686 22.5686 23.1805 21.816 23.564C21.5032 23.7234 21.0548 23.8533 20.1779 23.9249C19.2777 23.9984 18.1132 24 16.4 24H15.6C13.8868 24 12.7223 23.9984 11.8221 23.9249C10.9452 23.8533 10.4968 23.7234 10.184 23.564C9.43139 23.1805 8.81947 22.5686 8.43597 21.816C8.27659 21.5032 8.14674 21.0548 8.0751 20.1779C8.00156 19.2777 8 18.1132 8 16.4V15.6C8 13.8868 8.00156 12.7223 8.0751 11.8221C8.14674 10.9452 8.27659 10.4968 8.43597 10.184C8.81947 9.43139 9.43139 8.81947 10.184 8.43597C10.4968 8.27659 10.9452 8.14674 11.8221 8.0751C12.7223 8.00156 13.8868 8 15.6 8Z"
+                            fill="white"></path>
+                        <defs>
+                            <radialGradient id="paint0_radial_87_7153" cx="0" cy="0" r="1"
+                                gradientUnits="userSpaceOnUse"
+                                gradientTransform="translate(12 23) rotate(-55.3758) scale(25.5196)">
+                                <stop stop-color="#B13589"></stop>
+                                <stop offset="0.79309" stop-color="#C62F94"></stop>
+                                <stop offset="1" stop-color="#8A3AC8"></stop>
+                            </radialGradient>
+                            <radialGradient id="paint1_radial_87_7153" cx="0" cy="0" r="1"
+                                gradientUnits="userSpaceOnUse"
+                                gradientTransform="translate(11 31) rotate(-65.1363) scale(22.5942)">
+                                <stop stop-color="#E0E8B7"></stop>
+                                <stop offset="0.444662" stop-color="#FB8A2E"></stop>
+                                <stop offset="0.71474" stop-color="#E2425C"></stop>
+                                <stop offset="1" stop-color="#E2425C" stop-opacity="0"></stop>
+                            </radialGradient>
+                            <radialGradient id="paint2_radial_87_7153" cx="0" cy="0" r="1"
+                                gradientUnits="userSpaceOnUse"
+                                gradientTransform="translate(0.500002 3) rotate(-8.1301) scale(38.8909 8.31836)">
+                                <stop offset="0.156701" stop-color="#406ADC"></stop>
+                                <stop offset="0.467799" stop-color="#6A45BE"></stop>
+                                <stop offset="1" stop-color="#6A45BE" stop-opacity="0"></stop>
+                            </radialGradient>
+                        </defs>
+                    </g>
+                </svg>
+            </a>
+            <a href="https://web.facebook.com/awolaja.jude" class="text-gray-500 hover:text-gray-900 gap-2">
+                <!-- Facebook Icon -->
+                <svg class="h-6 w-6" version="1.1" id="Icons" xmlns="http://www.w3.org/2000/svg"
+                    xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 32 32" xml:space="preserve" fill="#000000">
+                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                    <g id="SVGRepo_iconCarrier">
+                        <style type="text/css">
+                            .st0 {
+                                fill: #FFFFFF;
+                            }
+
+                            .st1 {
+                                fill: #3A559F;
+                            }
+
+                            .st2 {
+                                fill: #F4F4F4;
+                            }
+
+                            .st3 {
+                                fill: #FF0084;
+                            }
+
+                            .st4 {
+                                fill: #0063DB;
+                            }
+
+                            .st5 {
+                                fill: #00ACED;
+                            }
+
+                            .st6 {
+                                fill: #FFEC06;
+                            }
+
+                            .st7 {
+                                fill: #FF0000;
+                            }
+
+                            .st8 {
+                                fill: #25D366;
+                            }
+
+                            .st9 {
+                                fill: #0088FF;
+                            }
+
+                            .st10 {
+                                fill: #314358;
+                            }
+
+                            .st11 {
+                                fill: #EE6996;
+                            }
+
+                            .st12 {
+                                fill: #01AEF3;
+                            }
+
+                            .st13 {
+                                fill: #FFFEFF;
+                            }
+
+                            .st14 {
+                                fill: #F06A35;
+                            }
+
+                            .st15 {
+                                fill: #00ADEF;
+                            }
+
+                            .st16 {
+                                fill: #1769FF;
+                            }
+
+                            .st17 {
+                                fill: #1AB7EA;
+                            }
+
+                            .st18 {
+                                fill: #6001D1;
+                            }
+
+                            .st19 {
+                                fill: #E41214;
+                            }
+
+                            .st20 {
+                                fill: #05CE78;
+                            }
+
+                            .st21 {
+                                fill: #7B519C;
+                            }
+
+                            .st22 {
+                                fill: #FF4500;
+                            }
+
+                            .st23 {
+                                fill: #00F076;
+                            }
+
+                            .st24 {
+                                fill: #FFC900;
+                            }
+
+                            .st25 {
+                                fill: #00D6FF;
+                            }
+
+                            .st26 {
+                                fill: #FF3A44;
+                            }
+
+                            .st27 {
+                                fill: #FF6A36;
+                            }
+
+                            .st28 {
+                                fill: #0061FE;
+                            }
+
+                            .st29 {
+                                fill: #F7981C;
+                            }
+
+                            .st30 {
+                                fill: #EE1B22;
+                            }
+
+                            .st31 {
+                                fill: #EF3561;
+                            }
+
+                            .st32 {
+                                fill: none;
+                                stroke: #FFFFFF;
+                                stroke-width: 2;
+                                stroke-miterlimit: 10;
+                            }
+
+                            .st33 {
+                                fill: #0097D3;
+                            }
+
+                            .st34 {
+                                fill: #01308A;
+                            }
+
+                            .st35 {
+                                fill: #019CDE;
+                            }
+
+                            .st36 {
+                                fill: #FFD049;
+                            }
+
+                            .st37 {
+                                fill: #16A05D;
+                            }
+
+                            .st38 {
+                                fill: #4486F4;
+                            }
+
+                            .st39 {
+                                fill: none;
+                            }
+
+                            .st40 {
+                                fill: #34A853;
+                            }
+
+                            .st41 {
+                                fill: #4285F4;
+                            }
+
+                            .st42 {
+                                fill: #FBBC05;
+                            }
+
+                            .st43 {
+                                fill: #EA4335;
+                            }
+                        </style>
+                        <path class="st1" d="M23,0H9C4,0,0,4,0,9v14c0,5,4,9,9,9h14c5,0,9-4,9-9V9C32,4,28,0,23,0z">
+                        </path>
+                        <path class="st0"
+                            d="M26.8,15.4C26.6,15.2,26.3,15,26,15h-5v-3.8c0-0.1,0.1-0.2,0.2-0.2H25c0.6,0,1-0.4,1-1V7c0-0.6-0.4-1-1-1h-4 c-3.3,0-5,2.7-5,6v3h-4c-0.6,0-1,0.4-1,1v3c0,0.6,0.4,1,1,1h4v12h5V20h3c0.4,0,0.8-0.2,0.9-0.6l2-3C27.1,16.1,27,15.7,26.8,15.4z">
+                        </path>
+                    </g>
+                </svg>
+            </a>
+        </div>
+        <p class="text-base font-normal text-gray-800 font-[figtree] my-auto items-center justify-center flex py-2">
+            Follow us
+            on
+            our socials @<span class="font-bold">Luxera</span>
+        </p>
+    </section>
+
+    <!-- Order Chart -->
+    <section class="bg-pink-50 py-12">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 text-center">
+                <!-- Free Standard Delivery -->
+                <div class="flex flex-col items-center">
+                    <svg class="text-red-600 text-3xl mb-4 h-8 w-8" fill="#dc2626" viewBox="0 0 16.00 16.00"
+                        xmlns="http://www.w3.org/2000/svg" stroke="#dc2626" stroke-width="0.00016">
+                        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                        <g id="SVGRepo_iconCarrier">
+                            <path
+                                d="M15.17 7.36 13 4.92a1.25 1.25 0 0 0-.94-.42h-2V2.75A1.25 1.25 0 0 0 8.82 1.5H1.76A1.25 1.25 0 0 0 .51 2.75v8.5a1.25 1.25 0 0 0 1.25 1.25h.33a2.07 2.07 0 0 0 2.13 2 2.08 2.08 0 0 0 2.14-2H10a2.07 2.07 0 0 0 2.13 2 2.08 2.08 0 0 0 2.14-2 1.26 1.26 0 0 0 1.2-1.25V8.19a1.22 1.22 0 0 0-.3-.83zM4.22 13.25a.82.82 0 0 1-.88-.75.82.82 0 0 1 .88-.75.83.83 0 0 1 .89.75.83.83 0 0 1-.89.75zm4.6-7.58v5.58H5.89a2.17 2.17 0 0 0-1.67-.75 2.17 2.17 0 0 0-1.66.75h-.8v-8.5h7.06zm1.25.08h2l1.44 1.63h-3.44zm2.08 7.5a.82.82 0 0 1-.88-.75.82.82 0 0 1 .88-.75.83.83 0 0 1 .89.75.83.83 0 0 1-.89.75zm0-2.75a2.17 2.17 0 0 0-1.66.75h-.42V8.62h4.17v2.63h-.42a2.17 2.17 0 0 0-1.67-.75z">
+                            </path>
+                        </g>
+                    </svg>
+                    <h4 class="font-bold text-gray-800 font-[figtree] text-lg">Free Standard Delivery</h4>
+                    <p class="text-gray-600 font-[figtree] text-base">On all Orders Over $100</p>
+                </div>
+
+                <!-- Quick Delivery -->
+                <div class="flex flex-col items-center">
+                    <svg class="text-red-600 text-3xl mb-4 h-8 w-8" viewBox="0 0 25.00 25.00" fill="none"
+                        xmlns="http://www.w3.org/2000/svg" stroke="#dc2626" stroke-width="0.00025">
+                        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                        <g id="SVGRepo_iconCarrier">
+                            <path
+                                d="M12.75 10.6C12.75 10.1858 12.4142 9.85 12 9.85C11.5858 9.85 11.25 10.1858 11.25 10.6H12.75ZM12 19H11.25C11.25 19.2489 11.3734 19.4815 11.5795 19.6211C11.7856 19.7606 12.0475 19.7888 12.2785 19.6964L12 19ZM19 16.2L19.2785 16.8964C19.5633 16.7825 19.75 16.5067 19.75 16.2H19ZM19.75 10.379C19.75 9.96479 19.4142 9.629 19 9.629C18.5858 9.629 18.25 9.96479 18.25 10.379H19.75ZM12.4538 10.0029C12.124 9.75224 11.6535 9.81641 11.4029 10.1462C11.1522 10.476 11.2164 10.9465 11.5462 11.1971L12.4538 10.0029ZM14.5 12.5L14.0462 13.0971C14.2687 13.2663 14.5669 13.2976 14.8198 13.1784L14.5 12.5ZM19.3198 11.0574C19.6944 10.8808 19.855 10.4339 19.6784 10.0592C19.5018 9.68456 19.0549 9.52398 18.6802 9.70058L19.3198 11.0574ZM11.7215 9.90364C11.3369 10.0575 11.1498 10.494 11.3036 10.8785C11.4575 11.2631 11.894 11.4502 12.2785 11.2964L11.7215 9.90364ZM19.2785 8.49636C19.6631 8.34252 19.8502 7.90604 19.6964 7.52146C19.5425 7.13687 19.106 6.94981 18.7215 7.10364L19.2785 8.49636ZM18.7215 8.49636C19.106 8.65019 19.5425 8.46313 19.6964 8.07854C19.8502 7.69396 19.6631 7.25748 19.2785 7.10364L18.7215 8.49636ZM12.2785 4.30364C11.894 4.14981 11.4575 4.33687 11.3036 4.72146C11.1498 5.10604 11.3369 5.54252 11.7215 5.69636L12.2785 4.30364ZM19.3665 7.14562C19.005 6.94323 18.548 7.07214 18.3456 7.43355C18.1432 7.79495 18.2721 8.25199 18.6335 8.45438L19.3665 7.14562ZM21.5 9.2L21.8199 9.87835C22.0739 9.75855 22.2397 9.50686 22.2495 9.22618C22.2593 8.94549 22.1115 8.68285 21.8665 8.54562L21.5 9.2ZM18.6801 9.70065C18.3054 9.87733 18.145 10.3243 18.3217 10.6989C18.4983 11.0736 18.9453 11.234 19.3199 11.0573L18.6801 9.70065ZM4.72146 7.10364C4.33687 7.25748 4.14981 7.69396 4.30364 8.07854C4.45748 8.46313 4.89396 8.65019 5.27854 8.49636L4.72146 7.10364ZM12.2785 5.69636C12.6631 5.54252 12.8502 5.10604 12.6964 4.72146C12.5425 4.33687 12.106 4.14981 11.7215 4.30364L12.2785 5.69636ZM5.36645 8.45438C5.72786 8.25199 5.85677 7.79495 5.65438 7.43355C5.45199 7.07214 4.99495 6.94323 4.63355 7.14562L5.36645 8.45438ZM2.5 9.2L2.13355 8.54562C1.8885 8.68285 1.74065 8.94549 1.75046 9.22618C1.76026 9.50686 1.92606 9.75855 2.18009 9.87835L2.5 9.2ZM4.68009 11.0573C5.05473 11.234 5.50167 11.0736 5.67835 10.6989C5.85503 10.3243 5.69455 9.87733 5.31991 9.70065L4.68009 11.0573ZM5.27854 7.10364C4.89396 6.94981 4.45748 7.13687 4.30364 7.52146C4.14981 7.90604 4.33687 8.34252 4.72146 8.49636L5.27854 7.10364ZM11.7215 11.2964C12.106 11.4502 12.5425 11.2631 12.6964 10.8785C12.8502 10.494 12.6631 10.0575 12.2785 9.90364L11.7215 11.2964ZM12.75 10.6C12.75 10.1858 12.4142 9.85 12 9.85C11.5858 9.85 11.25 10.1858 11.25 10.6H12.75ZM12 19L11.7215 19.6964C11.9525 19.7888 12.2144 19.7606 12.4205 19.6211C12.6266 19.4815 12.75 19.2489 12.75 19H12ZM5 16.2H4.25C4.25 16.5067 4.43671 16.7825 4.72146 16.8964L5 16.2ZM5.75 10.379C5.75 9.96479 5.41421 9.629 5 9.629C4.58579 9.629 4.25 9.96479 4.25 10.379H5.75ZM12.4538 11.1971C12.7836 10.9465 12.8478 10.476 12.5971 10.1462C12.3465 9.81641 11.876 9.75224 11.5462 10.0029L12.4538 11.1971ZM9.5 12.5L9.18024 13.1784C9.4331 13.2976 9.73125 13.2663 9.95381 13.0971L9.5 12.5ZM5.31976 9.70058C4.94508 9.52398 4.49818 9.68456 4.32158 10.0592C4.14498 10.4339 4.30556 10.8808 4.68024 11.0574L5.31976 9.70058ZM11.25 10.6V19H12.75V10.6H11.25ZM12.2785 19.6964L19.2785 16.8964L18.7215 15.5036L11.7215 18.3036L12.2785 19.6964ZM19.75 16.2V10.379H18.25V16.2H19.75ZM11.5462 11.1971L14.0462 13.0971L14.9538 11.9029L12.4538 10.0029L11.5462 11.1971ZM14.8198 13.1784L19.3198 11.0574L18.6802 9.70058L14.1802 11.8216L14.8198 13.1784ZM12.2785 11.2964L19.2785 8.49636L18.7215 7.10364L11.7215 9.90364L12.2785 11.2964ZM19.2785 7.10364L12.2785 4.30364L11.7215 5.69636L18.7215 8.49636L19.2785 7.10364ZM18.6335 8.45438L21.1335 9.85438L21.8665 8.54562L19.3665 7.14562L18.6335 8.45438ZM21.1801 8.52165L18.6801 9.70065L19.3199 11.0573L21.8199 9.87835L21.1801 8.52165ZM5.27854 8.49636L12.2785 5.69636L11.7215 4.30364L4.72146 7.10364L5.27854 8.49636ZM4.63355 7.14562L2.13355 8.54562L2.86645 9.85438L5.36645 8.45438L4.63355 7.14562ZM2.18009 9.87835L4.68009 11.0573L5.31991 9.70065L2.81991 8.52165L2.18009 9.87835ZM4.72146 8.49636L11.7215 11.2964L12.2785 9.90364L5.27854 7.10364L4.72146 8.49636ZM11.25 10.6V19H12.75V10.6H11.25ZM12.2785 18.3036L5.27854 15.5036L4.72146 16.8964L11.7215 19.6964L12.2785 18.3036ZM5.75 16.2V10.379H4.25V16.2H5.75ZM11.5462 10.0029L9.04619 11.9029L9.95381 13.0971L12.4538 11.1971L11.5462 10.0029ZM9.81976 11.8216L5.31976 9.70058L4.68024 11.0574L9.18024 13.1784L9.81976 11.8216Z"
+                                fill="#dc2626"></path>
+                        </g>
+                    </svg>
+                    <h4 class="font-bold text-lg text-gray-800 font-[figtree]">Quick Delivery</h4>
+                    <p class="text-gray-600 font-[figtree]">Delivery within 1-3 Days across US</p>
+                </div>
+
+                <!-- Secure Payments -->
+                <div class="flex flex-col items-center">
+                    <svg class="h-8 w-8 text-red-600 text-3xl mb-4" viewBox="0 0 24.00 24.00" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                        <g id="SVGRepo_iconCarrier">
+                            <g id="Interface / Credit_Card_01">
+                                <path id="Vector"
+                                    d="M3 11V15.8002C3 16.9203 3 17.4801 3.21799 17.9079C3.40973 18.2842 3.71547 18.5905 4.0918 18.7822C4.5192 19 5.07899 19 6.19691 19H17.8031C18.921 19 19.48 19 19.9074 18.7822C20.2837 18.5905 20.5905 18.2842 20.7822 17.9079C21 17.4805 21 16.9215 21 15.8036V11M3 11V9M3 11H21M3 9V8.2002C3 7.08009 3 6.51962 3.21799 6.0918C3.40973 5.71547 3.71547 5.40973 4.0918 5.21799C4.51962 5 5.08009 5 6.2002 5H17.8002C18.9203 5 19.4796 5 19.9074 5.21799C20.2837 5.40973 20.5905 5.71547 20.7822 6.0918C21 6.5192 21 7.07899 21 8.19691V9M3 9H21M7 15H11M21 11V9"
+                                    stroke="#dc2626" stroke-width="1.008" stroke-linecap="round"
+                                    stroke-linejoin="round"></path>
+                            </g>
+                        </g>
+                    </svg>
+                    <h4 class="font-bold text-gray-800 font-[figtree] text-lg">Secure Payments</h4>
+                    <p class="text-gray-600 font-[figtree]">Secure Payment Methods</p>
+                </div>
+
+                <!-- Top Rated Customer Service -->
+                <div class="flex flex-col items-center">
+                    <svg class="h-8 w-8 text-red-600 text-3xl mb-4" viewBox="0 0 24.00 24.00" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                        <g id="SVGRepo_iconCarrier">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M14.581 19.4041C14.6645 19.9894 14.2606 20.5326 13.676 20.6211L12 20.9841C11.6307 21.1187 11.2169 21.0265 10.9398 20.7477C10.6627 20.469 10.5729 20.0546 10.7097 19.6861C10.8466 19.3176 11.1851 19.0623 11.577 19.0321L13.252 18.6701C13.8213 18.509 14.4142 18.8364 14.581 19.4041V19.4041Z"
+                                stroke="#dc2626" stroke-width="1.536" stroke-linecap="round" stroke-linejoin="round">
+                            </path>
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M7 15.9919C5.89543 15.9919 5 15.0965 5 13.9919V10.9919C5 9.88737 5.89543 8.99194 7 8.99194C8.10457 8.99194 9 9.88737 9 10.9919V13.9919C9 15.0965 8.10457 15.9919 7 15.9919Z"
+                                stroke="#dc2626" stroke-width="1.536" stroke-linecap="round" stroke-linejoin="round">
+                            </path>
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M17 15.9919C15.8954 15.9919 15 15.0965 15 13.9919V10.9919C15 9.88737 15.8954 8.99194 17 8.99194C18.1046 8.99194 19 9.88737 19 10.9919V13.9919C19 15.0965 18.1046 15.9919 17 15.9919Z"
+                                stroke="#dc2626" stroke-width="1.536" stroke-linecap="round" stroke-linejoin="round">
+                            </path>
+                            <path
+                                d="M18.25 11C18.25 11.4142 18.5858 11.75 19 11.75C19.4142 11.75 19.75 11.4142 19.75 11H18.25ZM4.25 11C4.25 11.4142 4.58579 11.75 5 11.75C5.41421 11.75 5.75 11.4142 5.75 11H4.25ZM19.75 14.0023C19.7513 13.5881 19.4165 13.2513 19.0023 13.25C18.5881 13.2487 18.2513 13.5835 18.25 13.9977L19.75 14.0023ZM13.5113 19.8951C13.1071 19.9855 12.8527 20.3865 12.9431 20.7907C13.0335 21.1949 13.4345 21.4493 13.8387 21.3589L13.5113 19.8951ZM19.75 11V9H18.25V11H19.75ZM19.75 9C19.75 4.71979 16.2802 1.25 12 1.25V2.75C15.4518 2.75 18.25 5.54822 18.25 9H19.75ZM12 1.25C7.71979 1.25 4.25 4.71979 4.25 9H5.75C5.75 5.54822 8.54822 2.75 12 2.75V1.25ZM4.25 9V11H5.75V9H4.25ZM18.25 13.9977C18.2414 16.8289 16.2742 19.2771 13.5113 19.8951L13.8387 21.3589C17.2853 20.588 19.7393 17.534 19.75 14.0023L18.25 13.9977Z"
+                                fill="#dc2626"></path>
+                        </g>
+                    </svg>
+                    <h4 class="font-bold text-gray-800 font-[figtree] text-lg">Top Rated Customer Service</h4>
+                    <p class="text-gray-600 font-[figtree]">Quick Responses & Solutions</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-12 relative">
+        <div class="max-w-6xl mx-auto px-4">
+
+            <!-- Brand + Social -->
+            <div class="flex flex-col items-center md:flex-row md:justify-between mb-12 space-y-4 md:space-y-0">
+                <div class="text-2xl sm:text-3xl font-bold font-[figtree]">
+                    <a href="../public/index.html">Luxera</a>
+                </div>
+                <div class="text-center md:text-right">
+                    <div class="text-sm font-[figtree]">Follow Us On Social Media</div>
+                    <div class="flex space-x-4 justify-center md:justify-end mt-2">
+
+                        <!-- Facebook -->
+                        <a href="https://web.facebook.com/awolaja.jude/" class="hover:text-[#00ff42] text-white">
+                            <svg class="h-5 w-5" fill="#ffffff" viewBox="0 0 1920.00 1920.00"
+                                xmlns="http://www.w3.org/2000/svg" stroke="#ffffff" stroke-width="0.019200000000000002">
+                                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                <g id="SVGRepo_iconCarrier">
+                                    <path
+                                        d="m1416.013 791.915-30.91 225.617h-371.252v789.66H788.234v-789.66H449.808V791.915h338.426V585.137c0-286.871 176.207-472.329 449.09-472.329 116.87 0 189.744 6.205 231.822 11.845l-3.272 213.66-173.5.338c-4.737-.451-117.771-9.25-199.332 65.655-52.568 48.169-79.191 117.433-79.191 205.65v181.96h402.162Zm-247.276-304.018c44.446-41.401 113.71-36.889 118.787-36.663l289.467-.113 6.204-417.504-43.544-10.717C1511.675 16.02 1426.053 0 1237.324 0 901.268 0 675.425 235.206 675.425 585.137v93.97H337v451.234h338.425V1920h451.234v-789.66h356.7l61.932-451.233H1126.66v-69.152c0-54.937 14.214-96 42.078-122.058Z"
+                                        fill-rule="evenodd"></path>
+                                </g>
+                            </svg>
+                        </a>
+
+                        <!-- Twitter -->
+                        <a href="https://x.com/0xdefi_king" class="hover:text-white">
+                            <svg class="h-5 w-5" fill="#ffffff" xmlns="http://www.w3.org/2000/svg"
+                                preserveAspectRatio="xMidYMid" viewBox="0 0 31.812 26" stroke="#ffffff">
+                                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                <g id="SVGRepo_iconCarrier">
+                                    <path
+                                        d="M20.877,2.000 C22.519,2.000 24.382,2.652 25.426,3.738 C26.724,3.486 27.949,3.025 29.050,2.386 C28.625,3.687 27.718,4.779 26.540,5.469 C27.693,5.332 28.797,5.035 29.820,4.590 C29.054,5.707 28.087,6.690 26.971,7.477 C26.981,7.715 26.987,7.955 26.987,8.195 C26.987,15.562 21.445,24.000 10.939,24.000 C7.715,24.000 4.507,23.133 1.982,21.551 C2.428,21.605 2.883,21.631 3.343,21.631 C6.019,21.631 8.482,20.740 10.439,19.242 C7.937,19.199 5.827,17.586 5.103,15.373 C5.450,15.437 5.810,15.473 6.178,15.473 C6.696,15.473 7.203,15.406 7.681,15.277 C5.068,14.768 3.100,12.514 3.100,9.813 C3.100,9.787 3.100,9.764 3.100,9.740 C3.871,10.158 4.750,10.410 5.687,10.440 C4.154,9.437 3.147,7.734 3.147,5.799 C3.147,4.777 3.428,3.818 3.919,2.998 C6.735,6.367 10.945,8.588 15.693,8.822 C15.594,8.414 15.543,7.984 15.543,7.553 C15.543,4.473 17.721,2.000 20.877,2.000 M29.820,4.590 L29.825,4.590 M20.877,-0.000 C17.033,-0.000 14.060,2.753 13.614,6.552 C10.425,5.905 7.524,4.204 5.440,1.711 C5.061,1.257 4.503,0.998 3.919,0.998 C3.867,0.998 3.815,1.000 3.763,1.004 C3.123,1.055 2.547,1.413 2.216,1.966 C1.525,3.122 1.159,4.447 1.159,5.799 C1.159,6.700 1.321,7.579 1.625,8.400 C1.300,8.762 1.113,9.238 1.113,9.740 L1.113,9.813 C1.113,11.772 1.882,13.589 3.160,14.952 C3.087,15.294 3.103,15.655 3.215,15.998 C3.657,17.348 4.459,18.510 5.499,19.396 C4.800,19.552 4.079,19.631 3.343,19.631 C2.954,19.631 2.577,19.609 2.222,19.565 C2.141,19.556 2.061,19.551 1.981,19.551 C1.148,19.551 0.391,20.078 0.108,20.886 C-0.202,21.770 0.140,22.753 0.932,23.249 C3.764,25.023 7.318,26.000 10.939,26.000 C17.778,26.000 22.025,22.843 24.383,20.195 C27.243,16.984 28.907,12.718 28.972,8.455 C29.899,7.682 30.717,6.790 31.410,5.792 C31.661,5.458 31.810,5.041 31.810,4.590 C31.810,3.909 31.473,3.308 30.958,2.946 C31.181,2.176 30.925,1.342 30.303,0.833 C29.940,0.537 29.496,0.386 29.049,0.386 C28.708,0.386 28.365,0.474 28.056,0.654 C27.391,1.040 26.680,1.344 25.931,1.562 C24.555,0.592 22.688,-0.000 20.877,-0.000 L20.877,-0.000 Z">
+                                    </path>
+                                </g>
+                            </svg>
+
+                            <!-- Instagram -->
+                            <a href="https://www.instagram.com/a.adedotun27/" class="hover:text-white">
+                                <svg class="'h-5 w-5" viewBox="0 0 24.00 24.00" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg" stroke="#ffffff"
+                                    stroke-width="0.00024000000000000003">
+                                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                    <g id="SVGRepo_iconCarrier">
+                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                            d="M12 18C15.3137 18 18 15.3137 18 12C18 8.68629 15.3137 6 12 6C8.68629 6 6 8.68629 6 12C6 15.3137 8.68629 18 12 18ZM12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16Z"
+                                            fill="#ffffff"></path>
+                                        <path
+                                            d="M18 5C17.4477 5 17 5.44772 17 6C17 6.55228 17.4477 7 18 7C18.5523 7 19 6.55228 19 6C19 5.44772 18.5523 5 18 5Z"
+                                            fill="#ffffff"></path>
+                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                            d="M1.65396 4.27606C1 5.55953 1 7.23969 1 10.6V13.4C1 16.7603 1 18.4405 1.65396 19.7239C2.2292 20.8529 3.14708 21.7708 4.27606 22.346C5.55953 23 7.23969 23 10.6 23H13.4C16.7603 23 18.4405 23 19.7239 22.346C20.8529 21.7708 21.7708 20.8529 22.346 19.7239C23 18.4405 23 16.7603 23 13.4V10.6C23 7.23969 23 5.55953 22.346 4.27606C21.7708 3.14708 20.8529 2.2292 19.7239 1.65396C18.4405 1 16.7603 1 13.4 1H10.6C7.23969 1 5.55953 1 4.27606 1.65396C3.14708 2.2292 2.2292 3.14708 1.65396 4.27606ZM13.4 3H10.6C8.88684 3 7.72225 3.00156 6.82208 3.0751C5.94524 3.14674 5.49684 3.27659 5.18404 3.43597C4.43139 3.81947 3.81947 4.43139 3.43597 5.18404C3.27659 5.49684 3.14674 5.94524 3.0751 6.82208C3.00156 7.72225 3 8.88684 3 10.6V13.4C3 15.1132 3.00156 16.2777 3.0751 17.1779C3.14674 18.0548 3.27659 18.5032 3.43597 18.816C3.81947 19.5686 4.43139 20.1805 5.18404 20.564C5.49684 20.7234 5.94524 20.8533 6.82208 20.9249C7.72225 20.9984 8.88684 21 10.6 21H13.4C15.1132 21 16.2777 20.9984 17.1779 20.9249C18.0548 20.8533 18.5032 20.7234 18.816 20.564C19.5686 20.1805 20.1805 19.5686 20.564 18.816C20.7234 18.5032 20.8533 18.0548 20.9249 17.1779C20.9984 16.2777 21 15.1132 21 13.4V10.6C21 8.88684 20.9984 7.72225 20.9249 6.82208C20.8533 5.94524 20.7234 5.49684 20.564 5.18404C20.1805 4.43139 19.5686 3.81947 18.816 3.43597C18.5032 3.27659 18.0548 3.14674 17.1779 3.0751C16.2777 3.00156 15.1132 3 13.4 3Z"
+                                            fill="#ffffff"></path>
+                                    </g>
+                                </svg>
+                            </a>
+
+                            <!-- LinkedIn -->
+                            <a href="https://www.linkedin.com/in/adedotun-awolaja" class="hover:text-white">
+                                <svg class="h-5 w-5" viewBox="0 0 20 20" version="1.1"
+                                    xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                                    fill="#ffffff">
+                                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                    <g id="SVGRepo_iconCarrier">
+                                        <title>linkedin [#ffffff]</title>
+                                        <desc>Created with Sketch.</desc>
+                                        <defs> </defs>
+                                        <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                            <g id="Dribbble-Light-Preview"
+                                                transform="translate(-180.000000, -7479.000000)" fill="#ffffff">
+                                                <g id="icons" transform="translate(56.000000, 160.000000)">
+                                                    <path
+                                                        d="M144,7339 L140,7339 L140,7332.001 C140,7330.081 139.153,7329.01 137.634,7329.01 C135.981,7329.01 135,7330.126 135,7332.001 L135,7339 L131,7339 L131,7326 L135,7326 L135,7327.462 C135,7327.462 136.255,7325.26 139.083,7325.26 C141.912,7325.26 144,7326.986 144,7330.558 L144,7339 L144,7339 Z M126.442,7323.921 C125.093,7323.921 124,7322.819 124,7321.46 C124,7320.102 125.093,7319 126.442,7319 C127.79,7319 128.883,7320.102 128.883,7321.46 C128.884,7322.819 127.79,7323.921 126.442,7323.921 L126.442,7323.921 Z M124,7339 L129,7339 L129,7326 L124,7326 L124,7339 Z"
+                                                        id="linkedin-[#ffffff]"> </path>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </svg>
+                            </a>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="border-t border-gray-600 px-8 my-6" />
+
+
+            <!-- Columns -->
+            <div class="flex flex-wrap -mx-4 mb-12">
+
+                <!-- About -->
+                <div class="w-1/2 md:w-1/4 px-4 mb-8">
+                    <h4 class="font-semibold mb-2 text-lg font-[figtree] uppercase">Quick Links</h4>
+                    <ul class="space-y-1 text-sm ">
+                        <li><a href="#" class="hover:text-red-600 font-[hankengrotesk]">Home</a></li>
+                        <li><a href="#" class="hover:text-red-600 font-[hankengrotesk]">Shop</a></li>
+                        <li><a href="#" class="hover:text-red-600 font-[hankengrotesk]">About</a></li>
+                        <li><a href="#" class="hover:text-red-600 font-[hankengrotesk]">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Categories -->
+                <div class="w-1/2 md:w-1/4 px-4 mb-8">
+                    <h4 class="font-semibold mb-2 text-lg font-[figtree] uppercase">Shop</h4>
+                    <ul class="space-y-1 text-sm">
+                        <li><a href="#" class="hover:text-red-600 font-[hankengrotesk]">Mens Wear</a></li>
+                        <li><a href="#" class="hover:text-red-600 font-[hankengrotesk]">Womens Wear</a></li>
+                        <li><a href="#" class="hover:text-red-600 font-[hankengrotesk]">Kids Wear</a></li>
+                        <li><a href="#" class="hover:text-red-600 font-[hankengrotesk]">Accessories</a></li>
+                    </ul>
+                </div>
+
+                <!-- Help -->
+                <div class="w-1/2 md:w-1/4 px-4 mb-8">
+                    <h4 class="font-semibold mb-2 text-lg font-[figtree] uppercase">Help</h4>
+                    <ul class="space-y-1 text-sm">
+                        <li><a href="#" class="hover:text-red-600 font-[hankengrotesk]">FAQ'S</a></li>
+                        <li><a href="#" class="hover:text-red-600 font-[hankengrotesk]">Return Policy</a></li>
+                        <li><a href="#" class="hover:text-red-600 font-[hankengrotesk]">Order Status</a></li>
+                        <li><a href="#" class="hover:text-red-600 font-[hankengrotesk]">Shipping & Delivery</a></li>
+                    </ul>
+                </div>
+
+                <!-- My Profile -->
+                <div class="w-1/2 md:w-1/4 px-4 mb-8">
+                    <h4 class="font-semibold mb-2 text-lg font-[figtree] uppercase">My Profile</h4>
+                    <ul class="space-y-1 text-sm">
+                        <li><a href="#" class="hover:text-red-600 font-[hankengrotesk]">My Account</a></li>
+                        <li><a href="#" class="hover:text-red-600 font-[hankengrotesk]">Track Order</a></li>
+                        <li><a href="#" class="hover:text-red-600 font-[hankengrotesk]">My Cart</a></li>
+                        <li><a href="#" class="hover:text-red-600 font-[hankengrotesk]">Order History</a></li>
+                    </ul>
+                </div>
+
+                <!-- Get in Touch -->
+                <div class="w-1/2 md:w-1/4 px-4 mb-8">
+                    <h4 class="font-semibold mb-2 text-lg font-[figtree] uppercase">Get in Touch</h4>
+                    <p class="text-xs mb-2 font-[hankengrotesk]">We don't send spam so don't worry.</p>
+                    <form class="flex flex-col space-y-2">
+                        <input type="email" placeholder="Your Email..."
+                            class="px-3 py-2 rounded bg-white text-gray-600 text-sm font-[marcellus] focus:ring-2 focus:ring-orange-500"
+                            required />
+                        <button type="submit" class="bg-red-600  text-white hover:text-white hover:bg-red-800 py-2 rounded 
+                     text-base font-[figtree] w-full md:w-auto transition">
+                            Submit
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <hr class="border-t border-gray-600 px-8 my-6" />
+
+
+            <!-- Bottom Links & Copyright -->
+            <div
+                class="flex flex-col items-center text-xs md:flex-col md:space-x-4 md:space-y-1 lg:flex-col lg:space-x-0 lg:space-y-1">
+                <div class="flex space-x-1 mb-2 md:mb-0">
+                    <a href="#" class="hover:text-red-600 font-[figtree]">Help</a>
+                    <span>|</span>
+                    <a href="#" class="hover:text-red-600 font-[figtree]">Term Conditions</a>
+                    <span>|</span>
+                    <a href="#" class="hover:text-red-600 font-[figtree]">Security</a>
+                    <span>|</span>
+                    <a href="#" class="hover:text-red-600 font-[figtree]">Privacy Policy</a>
+                </div>
+                <div> &copy; <a href="./index.html">2025 DMH Academy</a>. All Rights Reserved.</div>
+                <div class="flex space-x-4 justify-center md:justify-end mt-2">
+                    <a href="#">
+                        <svg class="h-8 w-8" viewBox="0 -9 58 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                            <g id="SVGRepo_iconCarrier">
+                                <rect x="0.5" y="0.5" width="57" height="39" rx="3.5" fill="white" stroke="#F3F3F3">
+                                </rect>
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M26.4388 20.2562L26.6913 18.6477L26.1288 18.6346H23.4429L25.3095 6.76505C25.3153 6.72911 25.3341 6.69575 25.3616 6.67201C25.3892 6.64827 25.4243 6.63525 25.4611 6.63525H29.9901C31.4937 6.63525 32.5313 6.94897 33.073 7.56826C33.327 7.85879 33.4887 8.16246 33.567 8.49653C33.6491 8.84713 33.6505 9.26596 33.5704 9.77689L33.5646 9.81405V10.1415L33.8186 10.2858C34.0324 10.3996 34.2024 10.5298 34.3328 10.6788C34.55 10.9273 34.6905 11.2431 34.7499 11.6173C34.8113 12.0022 34.791 12.4604 34.6905 12.979C34.5746 13.5755 34.3873 14.0951 34.1343 14.5202C33.9016 14.9119 33.6052 15.2369 33.2531 15.4886C32.9171 15.7279 32.5178 15.9095 32.0664 16.0257C31.6288 16.1399 31.1301 16.1975 30.583 16.1975H30.2305C29.9786 16.1975 29.7338 16.2886 29.5416 16.4517C29.3489 16.6183 29.2215 16.8459 29.1824 17.0947L29.1558 17.2396L28.7096 20.0747L28.6894 20.1787C28.684 20.2117 28.6748 20.2281 28.6613 20.2392C28.6493 20.2494 28.632 20.2562 28.615 20.2562H26.4388"
+                                    fill="#28356A"></path>
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M34.0589 9.85181C34.0455 9.93848 34.03 10.027 34.0126 10.1181C33.4154 13.1934 31.372 14.2558 28.7623 14.2558H27.4335C27.1143 14.2558 26.8453 14.4881 26.7957 14.8038L25.9227 20.3573C25.8904 20.5647 26.0497 20.7514 26.2582 20.7514H28.615C28.894 20.7514 29.1311 20.5481 29.1751 20.2721L29.1982 20.1521L29.6419 17.3281L29.6705 17.1732C29.7139 16.8962 29.9515 16.6928 30.2305 16.6928H30.583C32.8663 16.6928 34.6538 15.7632 35.1763 13.0728C35.3944 11.9489 35.2815 11.0105 34.704 10.3505C34.5293 10.1516 34.3125 9.98635 34.0589 9.85181"
+                                    fill="#298FC2"></path>
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M33.4342 9.60206C33.3429 9.57534 33.2488 9.5512 33.1522 9.52936C33.0551 9.50807 32.9557 9.48922 32.8533 9.47267C32.4951 9.41462 32.1025 9.38708 31.682 9.38708H28.1322C28.0447 9.38708 27.9617 9.40689 27.8874 9.44269C27.7236 9.52163 27.602 9.67707 27.5726 9.86736L26.8174 14.6641L26.7957 14.8039C26.8454 14.4882 27.1144 14.2558 27.4335 14.2558H28.7623C31.372 14.2558 33.4154 13.1929 34.0127 10.1181C34.0305 10.0271 34.0455 9.93856 34.0589 9.85189C33.9078 9.77146 33.7442 9.7027 33.568 9.64411C33.5244 9.62959 33.4795 9.61562 33.4342 9.60206"
+                                    fill="#22284F"></path>
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M27.5726 9.86737C27.6021 9.67708 27.7236 9.52165 27.8874 9.44325C27.9622 9.40731 28.0447 9.38751 28.1322 9.38751H31.682C32.1025 9.38751 32.4951 9.41518 32.8534 9.47323C32.9557 9.48964 33.0551 9.50863 33.1522 9.52992C33.2488 9.55162 33.3429 9.5759 33.4342 9.60248C33.4795 9.61605 33.5244 9.63015 33.5684 9.64412C33.7446 9.70272 33.9084 9.77202 34.0595 9.85191C34.2372 8.71545 34.058 7.94168 33.4453 7.241C32.7698 6.46953 31.5507 6.1394 29.9906 6.1394H25.4615C25.1429 6.1394 24.8711 6.37174 24.8218 6.68803L22.9354 18.6796C22.8982 18.9168 23.0807 19.1309 23.3193 19.1309H26.1153L27.5726 9.86737"
+                                    fill="#28356A"></path>
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M13.0946 23.5209H9.79248C9.56648 23.5209 9.3743 23.6855 9.339 23.9093L8.00345 32.4009C7.97695 32.5686 8.10638 32.7195 8.27584 32.7195H9.85225C10.0782 32.7195 10.2704 32.555 10.3057 32.3308L10.6659 30.0404C10.7006 29.8162 10.8932 29.6516 11.1188 29.6516H12.1641C14.3393 29.6516 15.5946 28.5959 15.9226 26.5042C16.0703 25.589 15.9288 24.87 15.5014 24.3664C15.0321 23.8134 14.1997 23.5209 13.0946 23.5209ZM13.4755 26.6224C13.2949 27.8106 12.3896 27.8106 11.5143 27.8106H11.0159L11.3655 25.5914C11.3863 25.4573 11.5021 25.3585 11.6374 25.3585H11.8658C12.4621 25.3585 13.0246 25.3585 13.3152 25.6994C13.4886 25.9027 13.5416 26.2049 13.4755 26.6224Z"
+                                    fill="#28356A"></path>
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M23.0496 26.5199H21.4683C21.3336 26.5199 21.2171 26.6187 21.1964 26.7528L21.1264 27.1963L21.0159 27.0356C20.6736 26.5373 19.9101 26.3707 19.1483 26.3707C17.4008 26.3707 15.9084 27.698 15.6177 29.5598C15.4666 30.4885 15.6814 31.3766 16.2068 31.9959C16.6887 32.5653 17.3782 32.8026 18.1985 32.8026C19.6065 32.8026 20.3871 31.8947 20.3871 31.8947L20.3167 32.3354C20.2902 32.5038 20.4196 32.6549 20.5881 32.6549H22.0124C22.2389 32.6549 22.4301 32.4903 22.4659 32.2661L23.3205 26.8385C23.3475 26.6714 23.2185 26.5199 23.0496 26.5199ZM20.8453 29.6064C20.6928 30.5122 19.9759 31.1204 19.0613 31.1204C18.6022 31.1204 18.2353 30.9727 17.9995 30.6929C17.7658 30.415 17.6771 30.0194 17.7513 29.5787C17.8939 28.6805 18.6229 28.0524 19.5235 28.0524C19.9725 28.0524 20.3375 28.2022 20.578 28.4843C20.8188 28.7695 20.9145 29.1676 20.8453 29.6064Z"
+                                    fill="#28356A"></path>
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M31.3495 26.6556H29.7604C29.6088 26.6556 29.4664 26.7312 29.3805 26.8576L27.1888 30.095L26.2598 26.9839C26.2014 26.7892 26.0223 26.6556 25.8195 26.6556H24.2581C24.0682 26.6556 23.9365 26.8416 23.9968 27.0208L25.7471 32.1718L24.1016 34.5014C23.9722 34.6849 24.1025 34.9372 24.3261 34.9372H25.9132C26.0639 34.9372 26.2048 34.8635 26.2903 34.7397L31.5754 27.089C31.702 26.906 31.572 26.6556 31.3495 26.6556"
+                                    fill="#28356A"></path>
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M36.6469 23.5209H33.3444C33.1189 23.5209 32.9267 23.6855 32.8914 23.9093L31.5559 32.4009C31.5294 32.5686 31.6588 32.7195 31.8273 32.7195H33.5221C33.6794 32.7195 33.8141 32.6044 33.8387 32.4475L34.2178 30.0404C34.2525 29.8162 34.4453 29.6516 34.6707 29.6516H35.7156C37.8912 29.6516 39.1461 28.5959 39.4745 26.5042C39.6227 25.589 39.4803 24.87 39.0529 24.3664C38.584 23.8134 37.7521 23.5209 36.6469 23.5209ZM37.0279 26.6224C36.8478 27.8106 35.9424 27.8106 35.0666 27.8106H34.5689L34.9189 25.5914C34.9396 25.4573 35.0545 25.3585 35.1902 25.3585H35.4186C36.0144 25.3585 36.5774 25.3585 36.868 25.6994C37.0414 25.9027 37.094 26.2049 37.0279 26.6224Z"
+                                    fill="#298FC2"></path>
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M46.5999 26.5199H45.0195C44.8839 26.5199 44.7685 26.6187 44.7482 26.7528L44.6782 27.1963L44.5671 27.0356C44.2248 26.5373 43.4619 26.3707 42.6999 26.3707C40.9526 26.3707 39.4607 27.698 39.1701 29.5598C39.0194 30.4885 39.2332 31.3766 39.7585 31.9959C40.2415 32.5653 40.9299 32.8026 41.7503 32.8026C43.1582 32.8026 43.9389 31.8947 43.9389 31.8947L43.8685 32.3354C43.842 32.5038 43.9713 32.6549 44.1408 32.6549H45.5647C45.7902 32.6549 45.9823 32.4903 46.0176 32.2661L46.8727 26.8385C46.8988 26.6714 46.7693 26.5199 46.5999 26.5199ZM44.3958 29.6064C44.2442 30.5122 43.5262 31.1204 42.6116 31.1204C42.1534 31.1204 41.7856 30.9727 41.5498 30.6929C41.3163 30.415 41.2283 30.0194 41.3016 29.5787C41.4451 28.6805 42.1732 28.0524 43.0738 28.0524C43.5228 28.0524 43.8878 28.2022 44.1283 28.4843C44.3701 28.7695 44.4657 29.1676 44.3958 29.6064Z"
+                                    fill="#298FC2"></path>
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M48.3324 23.7543L46.9771 32.4013C46.9506 32.569 47.0799 32.7199 47.2484 32.7199H48.611C48.8375 32.7199 49.0296 32.5554 49.0643 32.3312L50.4008 23.84C50.4275 23.6724 50.298 23.5209 50.1295 23.5209H48.6038C48.4691 23.5213 48.3532 23.6202 48.3324 23.7543"
+                                    fill="#298FC2"></path>
+                            </g>
+                        </svg>
+                    </a>
+                    <a href="#">
+                        <svg class="h-8 w-8" xmlns:dc="http://purl.org/dc/elements/1.1/"
+                            xmlns:cc="http://creativecommons.org/ns#"
+                            xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+                            xmlns:svg="http://www.w3.org/2000/svg" xmlns="http://www.w3.org/2000/svg"
+                            xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+                            xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 750 471"
+                            version="1.1" id="svg14" sodipodi:docname="visa.svg"
+                            inkscape:version="0.92.2 5c3e80d, 2017-08-06" fill="#000000">
+                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                            <g id="SVGRepo_iconCarrier">
+                                <metadata id="metadata18">
+                                    <rdf:rdf>
+                                        <cc:work rdf:about="">
+                                            <dc:format>image/svg+xml</dc:format>
+                                            <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+                                        </cc:work>
+                                    </rdf:rdf>
+                                </metadata>
+                                <sodipodi:namedview pagecolor="#ffffff" bordercolor="#666666" borderopacity="1"
+                                    objecttolerance="10" gridtolerance="10" guidetolerance="10" inkscape:pageopacity="0"
+                                    inkscape:pageshadow="2" inkscape:window-width="1515" inkscape:window-height="928"
+                                    id="namedview16" showgrid="false" inkscape:zoom="0.384" inkscape:cx="83.333333"
+                                    inkscape:cy="235.5" inkscape:window-x="2301" inkscape:window-y="293"
+                                    inkscape:window-maximized="0" inkscape:current-layer="Page-1"></sodipodi:namedview>
+                                <desc id="desc2">Created with Sketch.</desc>
+                                <defs id="defs4"></defs>
+                                <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                    <g id="visa" fill-rule="nonzero">
+                                        <rect id="Rectangle-1" fill="#0E4595" x="0" y="0" width="750" height="471"
+                                            rx="40"></rect>
+                                        <polygon id="Shape" fill="#FFFFFF"
+                                            points="278.1975 334.2275 311.5585 138.4655 364.9175 138.4655 331.5335 334.2275">
+                                        </polygon>
+                                        <path
+                                            d="M524.3075,142.6875 C513.7355,138.7215 497.1715,134.4655 476.4845,134.4655 C423.7605,134.4655 386.6205,161.0165 386.3045,199.0695 C386.0075,227.1985 412.8185,242.8905 433.0585,252.2545 C453.8275,261.8495 460.8105,267.9695 460.7115,276.5375 C460.5795,289.6595 444.1255,295.6545 428.7885,295.6545 C407.4315,295.6545 396.0855,292.6875 378.5625,285.3785 L371.6865,282.2665 L364.1975,326.0905 C376.6605,331.5545 399.7065,336.2895 423.6355,336.5345 C479.7245,336.5345 516.1365,310.2875 516.5505,269.6525 C516.7515,247.3835 502.5355,230.4355 471.7515,216.4645 C453.1005,207.4085 441.6785,201.3655 441.7995,192.1955 C441.7995,184.0585 451.4675,175.3575 472.3565,175.3575 C489.8055,175.0865 502.4445,178.8915 512.2925,182.8575 L517.0745,185.1165 L524.3075,142.6875"
+                                            id="path13" fill="#FFFFFF"></path>
+                                        <path
+                                            d="M661.6145,138.4655 L620.3835,138.4655 C607.6105,138.4655 598.0525,141.9515 592.4425,154.6995 L513.1975,334.1025 L569.2285,334.1025 C569.2285,334.1025 578.3905,309.9805 580.4625,304.6845 C586.5855,304.6845 641.0165,304.7685 648.7985,304.7685 C650.3945,311.6215 655.2905,334.1025 655.2905,334.1025 L704.8025,334.1025 L661.6145,138.4655 Z M596.1975,264.8725 C600.6105,253.5935 617.4565,210.1495 617.4565,210.1495 C617.1415,210.6705 621.8365,198.8155 624.5315,191.4655 L628.1385,208.3435 C628.1385,208.3435 638.3555,255.0725 640.4905,264.8715 L596.1975,264.8715 L596.1975,264.8725 Z"
+                                            id="Path" fill="#FFFFFF"></path>
+                                        <path
+                                            d="M 45.878906 138.46484 L 45.197266 142.53906 C 66.288263 147.64458 85.126465 155.03257 101.61914 164.22461 L 148.96484 333.91602 L 205.41992 333.84961 L 289.42383 138.46484 L 232.90234 138.46484 L 180.66211 271.96094 L 175.0957 244.83203 C 174.83824 244.00408 174.55942 243.17304 174.27344 242.3418 L 156.10742 154.99219 C 152.87742 142.59619 143.50892 138.89684 131.91992 138.46484 L 45.878906 138.46484 z "
+                                            id="path16" style="fill:#ffffff;fill-opacity:1"></path>
+                                    </g>
+                                </g>
+                            </g>
+                        </svg>
+                    </a>
+                    <a href="#">
+                        <svg class="h-8 w-8" viewBox="0 -139.5 750 750" version="1.1" xmlns="http://www.w3.org/2000/svg"
+                            xmlns:xlink="http://www.w3.org/1999/xlink" fill="#000000">
+                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                            <g id="SVGRepo_iconCarrier">
+                                <desc>Created with Sketch.</desc>
+                                <defs> </defs>
+                                <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                    <g id="verve" fill-rule="nonzero">
+                                        <rect id="Rectangle-path" fill="#00425F" x="0" y="0" width="750" height="471"
+                                            rx="40"> </rect>
+                                        <circle id="Oval" fill="#EE312A" cx="156.26347" cy="215.5" r="115.26347">
+                                        </circle>
+                                        <path
+                                            d="M156.26347,264.87251 C130.48369,206.43174 111.57857,151.84021 111.57857,151.84021 L72.05384,151.84021 C72.05384,151.84021 96.11071,221.91184 140.79561,309.54065 L171.73134,309.54065 C216.41624,221.91184 240.47311,151.84021 240.47311,151.84021 L200.94837,151.84021 C200.94837,151.84021 182.04325,206.43174 156.26347,264.87251 Z"
+                                            id="Shape" fill="#FFFFFF"> </path>
+                                        <path
+                                            d="M708.04515,257.60566 L630.71641,257.60566 C630.71641,257.60566 632.43441,283.3869 666.80307,283.3869 C683.98685,283.3869 701.17192,278.22677 701.17192,278.22677 L704.60925,305.72097 C704.60925,305.72097 687.42418,312.59491 663.36588,312.59491 C628.99845,312.59491 598.06688,295.41041 598.06688,247.29525 C598.06688,209.48978 622.12375,185.4322 656.4926,185.4322 C708.04515,185.4322 711.48248,236.98469 708.04515,257.60566 Z M654.77471,209.48978 C632.43436,209.48978 630.71641,233.54736 630.71641,233.54736 L678.83158,233.54736 C678.83158,233.54736 677.11363,209.48978 654.77471,209.48978 Z"
+                                            id="Shape" fill="#FFFFFF"> </path>
+                                        <path
+                                            d="M442.3337,216.74823 L447.48884,189.25332 C447.48884,189.25332 407.67636,177.17202 375.31538,199.56388 L375.31538,309.54067 L409.68552,309.54067 L409.68281,220.18485 C423.42925,209.87443 442.3337,216.74823 442.3337,216.74823 Z"
+                                            id="Shape" fill="#FFFFFF"> </path>
+                                        <path
+                                            d="M348.41613,257.60566 L271.08739,257.60566 C271.08739,257.60566 272.80539,283.3869 307.17405,283.3869 C324.35783,283.3869 341.54148,278.22677 341.54148,278.22677 L344.97881,305.72097 C344.97881,305.72097 327.79517,312.59491 303.73687,312.59491 C269.36802,312.59491 238.43649,295.41041 238.43649,247.29525 C238.43649,209.48978 262.49479,185.4322 296.86364,185.4322 C348.41613,185.4322 351.852,236.98469 348.41613,257.60566 Z M295.14426,209.48978 C272.80534,209.48978 271.08739,233.54736 271.08739,233.54736 L319.20256,233.54736 C319.20256,233.54736 317.4846,209.48978 295.14426,209.48978 Z"
+                                            id="Shape" fill="#FFFFFF"> </path>
+                                        <path
+                                            d="M525.80355,268.32373 C515.12048,242.341853 506.501709,215.55843 500.02729,188.22223 L465.66129,188.22677 C465.66129,188.22677 482.845,254.57171 512.05993,309.5462 L539.54717,309.5462 C568.76212,254.57171 585.94581,188.239 585.94581,188.239 L551.57981,188.239 C545.103957,215.569341 536.48521,242.34708 525.80355,268.32373 Z"
+                                            id="Shape" fill="#FFFFFF"> </path>
+                                    </g>
+                                </g>
+                            </g>
+                        </svg>
+                    </a>
+                    <a href="#">
+                        <svg class="h-8 w-8" viewBox="0 -28.5 256 256" version="1.1" xmlns="http://www.w3.org/2000/svg"
+                            xmlns:xlink="http://www.w3.org/1999/xlink" preserveAspectRatio="xMidYMid" fill="#000000">
+                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                            <g id="SVGRepo_iconCarrier">
+                                <g>
+                                    <path
+                                        d="M46.5392504,198.011312 L46.5392504,184.839826 C46.5392504,179.790757 43.4659038,176.497885 38.1973096,176.497885 C35.5630125,176.497885 32.7091906,177.375984 30.7334678,180.229806 C29.1967945,177.815034 27.0015469,176.497885 23.7086756,176.497885 C21.513428,176.497885 19.3181804,177.15646 17.5619824,179.571233 L17.5619824,176.936935 L12.9519625,176.936935 L12.9519625,198.011312 L17.5619824,198.011312 L17.5619824,186.3765 C17.5619824,182.644579 19.5377052,180.888381 22.6110518,180.888381 C25.6843984,180.888381 27.2210717,182.864103 27.2210717,186.3765 L27.2210717,198.011312 L31.8310916,198.011312 L31.8310916,186.3765 C31.8310916,182.644579 34.0263392,180.888381 36.880161,180.888381 C39.9535076,180.888381 41.490181,182.864103 41.490181,186.3765 L41.490181,198.011312 L46.5392504,198.011312 L46.5392504,198.011312 Z M114.81145,176.936935 L107.347608,176.936935 L107.347608,170.570717 L102.737589,170.570717 L102.737589,176.936935 L98.566618,176.936935 L98.566618,181.107905 L102.737589,181.107905 L102.737589,190.766995 C102.737589,195.59654 104.713311,198.450362 109.981906,198.450362 C111.957628,198.450362 114.152876,197.791787 115.689549,196.913688 L114.372401,192.962243 C113.055252,193.840341 111.518579,194.059866 110.420955,194.059866 C108.225708,194.059866 107.347608,192.742718 107.347608,190.54747 L107.347608,181.107905 L114.81145,181.107905 L114.81145,176.936935 L114.81145,176.936935 Z M153.886857,176.497885 C151.25256,176.497885 149.496362,177.815034 148.398738,179.571233 L148.398738,176.936935 L143.788718,176.936935 L143.788718,198.011312 L148.398738,198.011312 L148.398738,186.156975 C148.398738,182.644579 149.935411,180.668856 152.789233,180.668856 C153.667332,180.668856 154.764956,180.888381 155.643055,181.107905 L156.960204,176.71741 C156.082105,176.497885 154.764956,176.497885 153.886857,176.497885 L153.886857,176.497885 L153.886857,176.497885 Z M94.834697,178.693133 C92.6394495,177.15646 89.566103,176.497885 86.2732315,176.497885 C81.0046375,176.497885 77.492241,179.132183 77.492241,183.303153 C77.492241,186.81555 80.1265385,188.791272 84.736558,189.449847 L86.931806,189.669371 C89.346578,190.10842 90.6637265,190.766995 90.6637265,191.864619 C90.6637265,193.401292 88.9075285,194.498916 85.834182,194.498916 C82.7608355,194.498916 80.346063,193.401292 78.8093895,192.303668 L76.614142,195.816065 C79.0289145,197.572262 82.321786,198.450362 85.614657,198.450362 C91.7613505,198.450362 95.2737465,195.59654 95.2737465,191.645094 C95.2737465,187.913173 92.4199245,185.937451 88.0294295,185.278876 L85.834182,185.059351 C83.858459,184.839826 82.321786,184.400777 82.321786,183.083629 C82.321786,181.546955 83.858459,180.668856 86.2732315,180.668856 C88.9075285,180.668856 91.5418255,181.76648 92.858974,182.425054 L94.834697,178.693133 L94.834697,178.693133 Z M217.329512,176.497885 C214.695215,176.497885 212.939017,177.815034 211.841393,179.571233 L211.841393,176.936935 L207.231373,176.936935 L207.231373,198.011312 L211.841393,198.011312 L211.841393,186.156975 C211.841393,182.644579 213.378066,180.668856 216.231888,180.668856 C217.109987,180.668856 218.207611,180.888381 219.08571,181.107905 L220.402859,176.71741 C219.52476,176.497885 218.207611,176.497885 217.329512,176.497885 L217.329512,176.497885 L217.329512,176.497885 Z M158.496877,187.474123 C158.496877,193.840341 162.887372,198.450362 169.69264,198.450362 C172.765986,198.450362 174.961234,197.791787 177.156481,196.035589 L174.961234,192.303668 C173.205036,193.620817 171.448838,194.279391 169.473115,194.279391 C165.741194,194.279391 163.106897,191.645094 163.106897,187.474123 C163.106897,183.522678 165.741194,180.888381 169.473115,180.668856 C171.448838,180.668856 173.205036,181.32743 174.961234,182.644579 L177.156481,178.912658 C174.961234,177.15646 172.765986,176.497885 169.69264,176.497885 C162.887372,176.497885 158.496877,181.107905 158.496877,187.474123 L158.496877,187.474123 L158.496877,187.474123 Z M201.08468,187.474123 L201.08468,176.936935 L196.47466,176.936935 L196.47466,179.571233 C194.937987,177.595509 192.742739,176.497885 189.888917,176.497885 C183.961749,176.497885 179.351729,181.107905 179.351729,187.474123 C179.351729,193.840341 183.961749,198.450362 189.888917,198.450362 C192.962264,198.450362 195.157512,197.352737 196.47466,195.377015 L196.47466,198.011312 L201.08468,198.011312 L201.08468,187.474123 Z M184.181274,187.474123 C184.181274,183.742202 186.596046,180.668856 190.547492,180.668856 C194.279413,180.668856 196.91371,183.522678 196.91371,187.474123 C196.91371,191.206044 194.279413,194.279391 190.547492,194.279391 C186.596046,194.059866 184.181274,191.206044 184.181274,187.474123 L184.181274,187.474123 Z M129.080559,176.497885 C122.933866,176.497885 118.543371,180.888381 118.543371,187.474123 C118.543371,194.059866 122.933866,198.450362 129.300084,198.450362 C132.373431,198.450362 135.446777,197.572262 137.861549,195.59654 L135.666302,192.303668 C133.910104,193.620817 131.714856,194.498916 129.519609,194.498916 C126.665787,194.498916 123.811965,193.181768 123.153391,189.449847 L138.739648,189.449847 L138.739648,187.693648 C138.959173,180.888381 135.007727,176.497885 129.080559,176.497885 L129.080559,176.497885 L129.080559,176.497885 Z M129.080559,180.449331 C131.934381,180.449331 133.910104,182.20553 134.349153,185.498401 L123.372916,185.498401 C123.811965,182.644579 125.787688,180.449331 129.080559,180.449331 L129.080559,180.449331 Z M243.452958,187.474123 L243.452958,168.594995 L238.842938,168.594995 L238.842938,179.571233 C237.306265,177.595509 235.111017,176.497885 232.257196,176.497885 C226.330027,176.497885 221.720007,181.107905 221.720007,187.474123 C221.720007,193.840341 226.330027,198.450362 232.257196,198.450362 C235.330542,198.450362 237.52579,197.352737 238.842938,195.377015 L238.842938,198.011312 L243.452958,198.011312 L243.452958,187.474123 Z M226.549552,187.474123 C226.549552,183.742202 228.964324,180.668856 232.91577,180.668856 C236.647691,180.668856 239.281988,183.522678 239.281988,187.474123 C239.281988,191.206044 236.647691,194.279391 232.91577,194.279391 C228.964324,194.059866 226.549552,191.206044 226.549552,187.474123 L226.549552,187.474123 Z M72.443172,187.474123 L72.443172,176.936935 L67.833152,176.936935 L67.833152,179.571233 C66.2964785,177.595509 64.101231,176.497885 61.247409,176.497885 C55.3202405,176.497885 50.7102205,181.107905 50.7102205,187.474123 C50.7102205,193.840341 55.3202405,198.450362 61.247409,198.450362 C64.3207555,198.450362 66.5160035,197.352737 67.833152,195.377015 L67.833152,198.011312 L72.443172,198.011312 L72.443172,187.474123 Z M55.3202405,187.474123 C55.3202405,183.742202 57.735013,180.668856 61.6864585,180.668856 C65.4183795,180.668856 68.0526765,183.522678 68.0526765,187.474123 C68.0526765,191.206044 65.4183795,194.279391 61.6864585,194.279391 C57.735013,194.059866 55.3202405,191.206044 55.3202405,187.474123 Z"
+                                        fill="#000000"> </path>
+                                    <rect fill="#FF5F00" x="93.2980455" y="16.9034088" width="69.1502985"
+                                        height="124.251009"> </rect>
+                                    <path
+                                        d="M97.688519,79.0288935 C97.688519,53.783546 109.542856,31.3920209 127.763411,16.9033869 C114.3724,6.3661985 97.468994,-1.94737475e-05 79.0289145,-1.94737475e-05 C35.3434877,-1.94737475e-05 1.7258174e-06,35.3434665 1.7258174e-06,79.0288935 C1.7258174e-06,122.71432 35.3434877,158.057806 79.0289145,158.057806 C97.468994,158.057806 114.3724,151.691588 127.763411,141.1544 C109.542856,126.88529 97.688519,104.274241 97.688519,79.0288935 Z"
+                                        fill="#EB001B"> </path>
+                                    <path
+                                        d="M255.746345,79.0288935 C255.746345,122.71432 220.402859,158.057806 176.717432,158.057806 C158.277352,158.057806 141.373945,151.691588 127.982936,141.1544 C146.423015,126.665766 158.057827,104.274241 158.057827,79.0288935 C158.057827,53.783546 146.20349,31.3920209 127.982936,16.9033869 C141.373945,6.3661985 158.277352,-1.94737475e-05 176.717432,-1.94737475e-05 C220.402859,-1.94737475e-05 255.746345,35.5629913 255.746345,79.0288935 Z"
+                                        fill="#F79E1B"> </path>
+                                </g>
+                            </g>
+                        </svg>
+                    </a>
+                    <a href="#">
+                        <svg class="h-8 w-8" viewBox="0 -9 58 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                            <g id="SVGRepo_iconCarrier">
+                                <rect x="0.5" y="0.5" width="57" height="39" rx="3.5" fill="white" stroke="#F3F3F3">
+                                </rect>
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M19.0689 20.3224C19.0689 22.7645 20.9865 24.658 23.4543 24.658C24.1518 24.658 24.7494 24.5209 25.4861 24.1739V22.2663C24.8384 22.9147 24.2644 23.1763 23.5297 23.1763C21.8975 23.1763 20.739 21.9928 20.739 20.3102C20.739 18.7152 21.9341 17.4569 23.4543 17.4569C24.2272 17.4569 24.8124 17.7327 25.4861 18.3916V16.485C24.7748 16.1242 24.19 15.9746 23.4925 15.9746C21.0372 15.9746 19.0689 17.9066 19.0689 20.3224ZM14.91 18.3046C14.91 18.7536 15.1954 18.9908 16.168 19.3507C18.0114 20.0251 18.5577 20.6224 18.5577 21.9426C18.5577 23.5508 17.3762 24.6707 15.6923 24.6707C14.459 24.6707 13.5622 24.1851 12.8156 23.0889L13.8626 22.0807C14.2356 22.8022 14.8583 23.189 15.6313 23.189C16.3545 23.189 16.8896 22.6902 16.8896 22.0171C16.8896 21.6682 16.7275 21.3687 16.4036 21.1572C16.2408 21.057 15.9179 20.9081 15.2833 20.684C13.7612 20.1364 13.2393 19.5503 13.2393 18.4057C13.2393 17.046 14.3605 16.0252 15.8306 16.0252C16.7416 16.0252 17.5752 16.3366 18.272 16.9461L17.424 18.0564C17.0019 17.5833 16.6026 17.3836 16.1173 17.3836C15.4188 17.3836 14.91 17.7814 14.91 18.3046ZM10.5846 24.4709H12.2053V16.1625H10.5846V24.4709ZM7.27202 22.4038C6.76294 22.8638 6.10138 23.0644 5.05432 23.0644H4.61938V17.57H5.05432C6.10138 17.57 6.73694 17.7575 7.27202 18.2422C7.83247 18.741 8.16951 19.5146 8.16951 20.3103C8.16951 21.108 7.83247 21.905 7.27202 22.4038ZM5.37884 16.1625H3V24.4706H5.36632C6.62459 24.4706 7.53299 24.174 8.33064 23.5115C9.27852 22.7274 9.83896 21.5452 9.83896 20.3225C9.83896 17.8705 8.00709 16.1625 5.37884 16.1625ZM36.1203 16.1625L38.3357 21.7432L40.5801 16.1625H42.3368L38.7476 24.6841H37.8754L34.3497 16.1625H36.1203ZM43.0697 24.4708H47.6656V23.0642H44.689V20.8215H47.5561V19.4142H44.689V17.5702H47.6656V16.1623H43.0697V24.4708ZM50.3576 19.9874H50.831C51.8662 19.9874 52.4148 19.5377 52.4148 18.7025C52.4148 17.894 51.8662 17.4712 50.8567 17.4712H50.3576V19.9874ZM51.1421 16.1622C53.0109 16.1622 54.0823 17.0597 54.0823 18.6152C54.0823 19.8873 53.4102 20.7225 52.1895 20.9706L54.8052 24.4707H52.8122L50.5691 21.133H50.3576V24.4707H48.7388V16.1622H51.1421Z"
+                                    fill="#1D1D1B"></path>
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M34.1585 22.7268C35.4738 20.67 34.8731 17.9376 32.8166 16.6224V16.6224C30.76 15.3072 28.0271 15.9076 26.7117 17.9644V17.9644C25.3967 20.0206 25.9977 22.7539 28.0542 24.0691V24.0691C30.1107 25.3843 32.8434 24.783 34.1585 22.7268Z"
+                                    fill="url(#paint0_linear_545_4255)"></path>
+                                <defs>
+                                    <linearGradient id="paint0_linear_545_4255" x1="36.5397" y1="19.0034" x2="29.0929"
+                                        y2="14.241" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#F6A000"></stop>
+                                        <stop offset="0.623918" stop-color="#E47E02"></stop>
+                                        <stop offset="1" stop-color="#D36002"></stop>
+                                    </linearGradient>
+                                </defs>
+                            </g>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Back-to-Top -->
+        <button id="backToTop" class="fixed bottom-6 right-6 bg-red-600 text-white p-3 rounded-full 
+             shadow-lg hover:bg-red-800 hover:text-white focus:outline-none" aria-label="Back to top">
+
+            <!-- Heroicon: Chevron Up -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7" />
+            </svg>
+        </button>
+    </footer>
+</body>
+<script src="../src/js/main.js"></script>
+
+</html>
