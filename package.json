@@ -8,7 +8,8 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "npm tailwindcss -i ./input.css -o ./output.css --watch",
+    "build": "npm run tailwindcss -i ./input.css -o ./output.css",
+    "tailwindcss": "tailwindcss",
     "dev": "npx tailwindcss -i ./input.css -o ./output.css --watch"
   },
   "devDependencies": {
